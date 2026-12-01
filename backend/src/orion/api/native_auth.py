@@ -4,7 +4,7 @@ import asyncio
 import json
 
 from fastapi import FastAPI, HTTPException, Request, Response
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel
 
 from orion.access import LocalAccessAdapter
 from orion.access.native import NativeAuthError, NativeAuthService
@@ -51,7 +51,7 @@ async def _credentials[T: BaseModel](
         body.extend(chunk)
     try:
         return model.model_validate(json.loads(body, object_pairs_hook=_unique))
-    except (ValueError, UnicodeError, RecursionError, ValidationError):
+    except (ValueError, RecursionError):
         raise HTTPException(422, "Invalid native credential request") from None
 
 

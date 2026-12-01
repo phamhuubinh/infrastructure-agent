@@ -10,11 +10,12 @@ ENABLE_NAME = "tools.enable"
 
 
 def capability(name: str) -> str:
+    namespace = name.partition(".")[0]
     return {
         "system": "commands",
         "endpoint": "remote_control",
         "skill": "skills",
-    }.get(name.split(".")[0], name.split(".")[0])
+    }.get(namespace, namespace)
 
 
 class LazyToolExposure:
