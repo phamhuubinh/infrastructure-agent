@@ -109,12 +109,17 @@ Projects, lexical/exact knowledge and data export/import need neither E5 nor its
 
 ## Publishing CLI, web and worker bundles
 
-Set the release version once in `backend/src/orion/_version.py`, merge that change to `main`,
-then manually dispatch the **Release bundles** workflow with the same version. The workflow
-requires a clean checkout of that commit, builds one wheel and one UI, assembles both archives,
-checks the full backend and UI suites, exercises each extracted archive on its native runner,
-and publishes the GitHub Release only after all checks pass. An existing release tag must point
-to the same source commit before its assets can be updated.
+For a Stable release, set `backend/src/orion/_version.py` to an X.Y.Z version
+greater than all published Stable and Preview desktop versions. After merging,
+run **CI** and **Windows CI** manually on that exact `main` commit. Dispatch
+**Release bundles** with the same version and the Stable signing environment
+configured. The workflow builds and checks the server, worker and signed Windows
+updater artifacts before creating the GitHub Release. An existing tag must point
+to that commit. The workflow uses `gh release create`, so an existing release needs
+a separate reviewed asset-update operation.
+
+For package checks during development, use [the testing guide](../development/TESTING.md).
+Use [the local Preview runbook](../refactor/PREVIEW_SIGNING.md) for personal Windows Preview builds.
 
 ## Lightweight endpoint installation
 

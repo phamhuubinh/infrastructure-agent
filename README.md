@@ -1,12 +1,9 @@
 # Orion
 
-> Current full-refactor request: [REFACTOR_REQUEST.md](REFACTOR_REQUEST.md).
-> Design/providers/tasks: [docs/refactor](docs/refactor/DESIGN.md).
-> Required AI vendors are DeepSeek, Claude and OpenAI. Windows app, Linux CLI/service,
-> Android/iOS clients, real skills and MCP are target deliverables, not implemented
-> by the specification-writing phase. Older installation text describes existing source.
+> Refactor requirements: [REFACTOR_REQUEST.md](REFACTOR_REQUEST.md).
+> [Design](docs/refactor/DESIGN.md) and [verification status](docs/development/IMPLEMENTATION_STATUS.md).
 
-Orion is a local-first AI technical workbench accessed through a web interface.
+Orion is a local-first AI technical workbench with web, desktop, mobile and CLI clients.
 One main model/runtime handles conversation and calls tools or skills as needed.
 Projects hold context, documents and history. Remote machines run model-free
 workers; they do not run separate AI agents.
@@ -35,7 +32,7 @@ Web UI → authenticated API → ChatRuntime → configured ModelBackend
                                   ├── scoped context and Knowledge/RAG
                                   └── ToolRegistry / ToolRunner
                                            ├── calculator / Internet
-                                           ├── Windows/Linux commands (target)
+                                           ├── Windows/Linux commands
                                            ├── MCP and scheduler tools
                                            └── endpoint gateway ← outbound WSS ← worker
 ```
@@ -49,49 +46,23 @@ focuses OS work on Windows/Linux commands. Read [Product](docs/PRODUCT.md),
 [Architecture](docs/architecture/OVERVIEW.md) and the
 [implementation inventory](docs/development/IMPLEMENTATION_STATUS.md) next.
 
-Runtime, Knowledge/RAG, MCP, scheduler, endpoint worker and endpoint UI code are
-present in this repository. Source presence does not establish that a deployment,
-release artifact or test suite is working. The documentation update does not
-rewrite application code or certify issue completion.
-
-The target OS interface is real PowerShell/cmd or sh/bash commands through workers
-or configured SSH; see [the command contract](docs/architecture/SYSTEM_COMMANDS.md).
-Dedicated Grafana/Zabbix adapters are outside the target product. Their legacy
-code still exists; the generic command family is not yet implemented.
-
-Skills are reusable task instructions over existing tools. The target skill
-contract is documented in [Skills](docs/architecture/SKILLS.md); an executable
-skill loader has not been established by this source inventory.
+The runtime includes project-scoped Knowledge/RAG, the skill loader and catalog,
+MCP, and a read-only scheduler. The canonical [command contract](docs/architecture/SYSTEM_COMMANDS.md)
+supports PowerShell/cmd on Windows and sh/bash on Linux through the supported
+local, paired worker, and configured SSH targets. Dedicated Grafana/Zabbix
+adapters have been removed. Configured Linux SSH probes remain available.
 
 ## Install a release
 
-Download the matching platform archive from GitHub Releases. Full Orion server
-installation requires Python 3.12+; Node.js, npm, Git and a source checkout are
-not required for a server release installation.
+For Windows desktop, use the x64 installer from an available Windows Preview.
+The desktop app bundles its backend and requires WebView2 at runtime.
 
-Linux x86_64:
+For CLI and web server use, choose a release that publishes the corresponding
+server archive. Server installation requires Python 3.12+ and the prebuilt
+archive includes the web UI.
 
-```bash
-tar -xzf orion-<version>-linux-x86_64.tar.gz
-cd orion-<version>-linux-x86_64
-./install.sh
-orion
-```
-
-Windows x64 PowerShell:
-
-```powershell
-Expand-Archive .\orion-<version>-windows-x64.zip -DestinationPath .
-cd .\orion-<version>-windows-x64
-.\install.ps1
-orion
-```
-
-The server installer verifies the wheel and UI manifest. E5 semantic retrieval is
-optional: add `--with-embeddings` on Linux or `-WithEmbeddings` on Windows to
-install its dependencies and provision the pinned model. Initial installation
-needs network access for uncached dependencies. See
-[installation](docs/operations/INSTALLATION.md).
+Follow the [server quickstart](docs/QUICKSTART.md) for platform-specific commands
+and the optional E5 setup.
 
 The portable **remote worker** is a separate artifact with its Python runtime
 bundled. Customer-machine use requires no Python/Node/npm installation, service,
@@ -117,9 +88,9 @@ Publish personal Windows Preview builds using the [local release runbook](docs/r
 
 ## Documentation authority
 
-Current user instructions take precedence. ADR 0016 and the consolidated baseline
-define the current product boundary; compatible earlier ADRs retain their detailed
-contracts. Operations documents describe implemented commands and configuration;
+Current user instructions take precedence. The [refactor requirements](REFACTOR_REQUEST.md)
+set the product boundary. [ADR 0019](docs/decisions/0019-request-local-tools-and-public-access.md)
+defines how model capabilities are loaded and how public access is enabled. Operations documents describe implemented commands and configuration;
 source/tests establish implementation evidence. Run the relevant checks before
 claiming behavior works. Reading a design does not authorize a migration, deletion,
 commit or push.

@@ -11,7 +11,7 @@
 ## Tools
 
 - One registry is the source of model-visible tool definitions.
-- Every registered tool is available automatically.
+- Tool-capable models can enable available tool schemas for the current request.
 - Tool descriptions/schemas must be provider-serializable.
 - Tool results must be explicit successes or errors.
 - Integration credentials stay outside model arguments where possible.

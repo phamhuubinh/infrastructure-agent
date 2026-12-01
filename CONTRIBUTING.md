@@ -51,12 +51,4 @@ The lock generator uses `uv 0.13.6`. After changing dependencies, run
 `python scripts/refactor/dev.py lock`, review the platform markers and
 distribution hashes, and rerun bootstrap and checks.
 
-Docker:
-
-```bash
-docker compose build
-docker compose up -d
-docker compose ps
-```
-
 Do not change repository history or publish changes unless explicitly requested.

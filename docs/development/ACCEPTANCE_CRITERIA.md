@@ -76,7 +76,7 @@ This is an acceptance checklist, not a pass report. Use the
 - Exact latest/current web claims use authoritative fetched evidence; search-result rank or an
   incidental snippet mention alone does not establish the requested current state.
 - A new registered tool becomes discoverable/model-visible without adding semantic router rules.
-- All registered model-callable schemas are visible on the first turn; schema visibility never grants mutation authorization.
+- Tool-capable profiles receive `tools.enable` and the capability catalog on the first turn. Enabled schemas stay request-local and grant no mutation authorization.
 - New Chat, Project and Device Chat sessions persist `read_only`; a selector beside the composer model control switches to confirm or auto independently per conversation.
 - Confirm mode persists and audits one exact pending mutation, pauses before side effects, accepts one scoped decision, and resumes the same request; cancellation and restart never replay it.
 - Auto mode executes eligible configured mutations without a per-call dialog, subject to closed schemas, configured targets, any explicit server ceiling, and the existing mutation lifecycle.
@@ -87,7 +87,7 @@ This is an acceptance checklist, not a pass report. Use the
 - Citation recovery prefers already-visible supporting `evidence_ref` aliases and does not broaden into unrelated tool calls merely to repair a missing citation.
 - Under model-context pressure, retrieved knowledge segment text and segment identity are retained ahead of expendable result metadata so a visible hit does not degrade into metadata-only pseudo-evidence.
 - During citation recovery, discovery-only `internet.search` rows with no fetched web `evidence_ref` require an `internet.fetch` call before terminal answer prose.
-- Discovery-only tool results may request generic model continuation without becoming provider-visible control metadata; all registered tools remain available and the model still selects the follow-up action.
+- Discovery-only tool results may request generic model continuation without becoming provider-visible control metadata; the model selects the follow-up action and can enable more scoped capabilities if needed.
 - A successful ToolResult that explicitly requires model continuation receives request-local system/user guidance that it is not answer-bearing evidence and that the model must select an exposed follow-up read tool from returned locators/identifiers; the runtime does not select that tool for the model.
 - A model-continuation obligation is sticky across assistant-only drafts and citation repair turns; it clears only after the model emits a tool step whose results do not renew the continuation requirement.
 - Model-visible `internet.search` discovery rows contain only selection metadata (title, URL, retrieval time), not claim-bearing snippets; factual web evidence comes from `internet.fetch`.

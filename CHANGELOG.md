@@ -16,7 +16,7 @@
 - Zero-install portable Windows/Linux binaries, temporary in-memory credentials and explicit remembered mode.
 - Remote Control downloads with exact-build checksums and endpoint-bound Device Chat on the canonical runtime.
 
-## Unreleased — Local-first Chat + Project architecture
+## Earlier architecture milestones
 
 MCP v1 client/host integration:
 
@@ -33,10 +33,10 @@ Architecture and implementation alignment:
 - defined Project as Chat plus project-scoped knowledge/RAG;
 - removed manual tool selection from Chat and Project;
 - made every registered/configured ordinary tool discoverable to the model through the canonical registry;
-- accepted direct registry-derived tool schemas on the first model turn in ADR 0007;
+- adopted first-turn schema disclosure in ADR 0007, superseded by request-scoped loading in ADR 0019;
 - kept semantic tool choice model-driven instead of Orion pre-routing;
 - kept canonical registry validation, `ToolRunner`, `RuntimeScope`, and execution permissions independent of request-local schema exposure;
 - removed product-level quota/rate-limit layers from the core tool architecture while retaining bounded failure/watchdog safety mechanisms;
-- documented current Knowledge/RAG, calculator, Internet, Linux, Grafana, and Zabbix tool families;
+- documented the tool families available at that milestone, including the retired Grafana and Zabbix adapters;
 - documented installation, model, RAG, testing, and troubleshooting flows;
 - removed `.clinerules` from the documentation package.

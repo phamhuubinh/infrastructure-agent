@@ -1,6 +1,10 @@
 # Quickstart
 
-Download the matching archive from GitHub Releases, then install and start Orion on Linux:
+For the Windows desktop app, install the x64 setup executable from a Windows
+Preview release. See the [desktop requirements](operations/INSTALLATION.md#windows-desktop-app).
+
+For the standalone CLI and web server, use a release that provides your
+platform's server archive. On Linux:
 
 ```bash
 tar -xzf orion-<version>-linux-x86_64.tar.gz
@@ -43,29 +47,20 @@ orion --version  Show installed Orion version
 
 ## Development checks
 
-For repository contributors:
+From a checkout, use the cross-platform [development commands](development/TESTING.md)
+with the pinned Python and Node versions.
 
-```bash
-make test
-make lint
+```text
+python scripts/refactor/dev.py bootstrap
+python scripts/refactor/dev.py check
 ```
 
-Frontend tests, when applicable:
-
-```bash
-cd ui
-npm test
-```
-
-## Target Chat/Project behavior
-
-The target runtime remains:
+## Chat and Project behavior
 
 ```text
 message
-→ model with all registered model-callable schemas from the first turn
-→ optional exact-name expansion
-→ direct answer OR automatic model-selected tool call
+→ direct answer or the model enables capabilities with tools.enable
+→ model selects tools from the enabled schemas
 → Orion executes the registered tool
 → ToolResult back to the same model
 → repeat as useful

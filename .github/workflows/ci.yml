@@ -66,6 +66,10 @@ jobs:
         run: python backend/scripts/architecture_check.py
       - name: Check operations lifecycle
         run: python backend/scripts/operations_check.py
+      - name: Check the packaged UI in Chromium and WebKit
+        run: |
+          python -m playwright install --with-deps chromium webkit
+          ORION_MOBILE_BROWSER_TESTS=1 python -m pytest backend/tests/test_mobile_shared_ui.py
 
   worker:
     runs-on: ubuntu-24.04

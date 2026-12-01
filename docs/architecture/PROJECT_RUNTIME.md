@@ -85,7 +85,7 @@ Orion assembles deterministic context:
 - active Project A metadata
 - current attachments
         ↓
-Model sees all registered model-callable schemas from the first turn
+Model can load applicable schemas with tools.enable
         ↓
 Model may:
 - answer directly
