@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
+import json
 import os
 import subprocess
 import sys
@@ -46,8 +48,57 @@ def test_portable_archive_ignores_timestamps(tmp_path: Path, windows: bool) -> N
             assert archive.getmember("bundle/worker").mode & 0o111 == 0o111
 
 
+def test_portable_combination_preserves_checksums_with_lf(tmp_path: Path) -> None:
+    spec = importlib.util.spec_from_file_location(
+        "worker_portable", REPOSITORY / "scripts/worker/portable.py"
+    )
+    assert spec is not None and spec.loader is not None
+    portable = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(portable)
+    entries = []
+    for platform, suffix in (("linux-x86_64", ".tar.gz"), ("windows-x64", ".zip")):
+        filename = f"OrionRemote-0.1.5-{platform}{suffix}"
+        content = platform.encode()
+        digest = hashlib.sha256(content).hexdigest()
+        (tmp_path / filename).write_bytes(content)
+        (tmp_path / f"portable-{platform}.json").write_text(
+            json.dumps(
+                {
+                    "version": "0.1.5",
+                    "source_sha": "a" * 40,
+                    "source_dirty": False,
+                    "artifact": {"filename": filename, "platform": platform, "sha256": digest},
+                }
+            ),
+            encoding="utf-8",
+        )
+        entries.append(f"{digest}  {filename}\n")
+    sums = tmp_path / "SHA256SUMS"
+    server = f"{'b' * 64}  orion-0.1.5-linux-x86_64.tar.gz"
+    sums.write_bytes(f"{server}\r\n{'c' * 64}  OrionRemote-stale.zip\r\n".encode())
+
+    portable.combine(tmp_path)
+
+    assert sums.read_bytes() == (server + "\n" + "".join(entries)).encode()
+
+
 def test_release_archives_manifest_and_tamper_rejection(tmp_path: Path, monkeypatch) -> None:  # type: ignore[no-untyped-def]
     version = __import__("orion._version", fromlist=["__version__"]).__version__
+    checkout = tmp_path / "checkout"
+    for name in (
+        "backend/src/orion/_version.py",
+        "scripts/release/install.sh",
+        "scripts/release/install.ps1",
+        "scripts/release/payload.py",
+        "scripts/refactor/locks/core.txt",
+    ):
+        original_file = REPOSITORY / name
+        target = checkout / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        data = original_file.read_bytes()
+        if name.endswith("/install.sh"):
+            data = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        target.write_bytes(data)
     wheel = tmp_path / f"orion-{version}-py3-none-any.whl"
     wheel.write_bytes(b"wheel fixture")
     ui = tmp_path / "ui"
@@ -70,14 +121,14 @@ def test_release_archives_manifest_and_tamper_rejection(tmp_path: Path, monkeypa
     unrelated.mkdir(parents=True)
     sentinel = unrelated / "unrelated.txt"
     sentinel.write_text("preserve")
-    linux, windows = payload.build(REPOSITORY, wheel, ui, output)
+    linux, windows = payload.build(checkout, wheel, ui, output)
     assert linux.name == f"orion-{version}-linux-x86_64.tar.gz"
     assert windows.name == f"orion-{version}-windows-x64.zip"
     assert linux.is_file() and windows.is_file()
     assert len((output / "SHA256SUMS").read_text().splitlines()) == 2
     checksums = [payload.digest(archive) for archive in (linux, windows)]
     assert [
-        payload.digest(archive) for archive in payload.build(REPOSITORY, wheel, ui, output)
+        payload.digest(archive) for archive in payload.build(checkout, wheel, ui, output)
     ] == checksums
     assert sentinel.read_text() == "preserve"
     extracted = tmp_path / "extracted"
@@ -85,6 +136,8 @@ def test_release_archives_manifest_and_tamper_rejection(tmp_path: Path, monkeypa
         if platform == "linux-x86_64":
             with tarfile.open(archive) as package:
                 names = package.getnames()
+                linux_installer = package.getmember(f"orion-{version}-{platform}/install.sh")
+                assert linux_installer.mode & 0o111 == 0o111
                 package.extractall(extracted, filter="data")
         else:
             with zipfile.ZipFile(archive) as package:
@@ -103,7 +156,15 @@ def test_release_archives_manifest_and_tamper_rejection(tmp_path: Path, monkeypa
         assert not any(
             "backend/" in name or "node_modules" in name or ".env" in name for name in names
         )
-        installer = (root / payload.PLATFORMS[platform]).read_text()
+        installer_path = root / payload.PLATFORMS[platform]
+        if platform == "linux-x86_64":
+            assert b"\r\n" not in installer_path.read_bytes()
+        else:
+            assert (
+                installer_path.read_bytes()
+                == (checkout / "scripts/release/install.ps1").read_bytes()
+            )
+        installer = installer_path.read_text()
         assert "npm" not in installer and "node" not in installer
         pip_install = "pip install" if platform == "linux-x86_64" else "'pip', 'install'"
         assert installer.index("verify") < installer.index(pip_install)
@@ -125,6 +186,35 @@ def test_release_archives_manifest_and_tamper_rejection(tmp_path: Path, monkeypa
         (root / "core.txt").write_text("tampered lock")
         with pytest.raises(ValueError, match="Runtime dependency lock SHA-256 mismatch"):
             payload.verify(root, platform)
+
+
+def test_worker_archive_checksums_keep_server_entries_and_use_lf(tmp_path: Path) -> None:
+    from hashlib import sha256
+
+    from orion_endpoint import __version__
+
+    spec = importlib.util.spec_from_file_location(
+        "worker_payload", REPOSITORY / "scripts/worker/payload.py"
+    )
+    assert spec is not None and spec.loader is not None
+    worker_payload = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(worker_payload)
+
+    wheel = tmp_path / f"orion_worker-{__version__}-py3-none-any.whl"
+    wheel.write_bytes(b"worker wheel fixture")
+    output = tmp_path / "archives"
+    output.mkdir()
+    checksums = output / "SHA256SUMS"
+    server_line = f"{'a' * 64}  orion-0.1.5-linux-x86_64.tar.gz"
+    stale_line = f"{'b' * 64}  orion-worker-0.1.4-linux-x86_64.tar.gz"
+    checksums.write_bytes(f"{server_line}\r\n{stale_line}\r\n".encode())
+
+    artifacts = worker_payload.build(REPOSITORY, wheel, output, allow_dirty=True)
+
+    lines = [server_line] + [
+        f"{sha256(file.read_bytes()).hexdigest()}  {file.name}" for file in artifacts
+    ]
+    assert checksums.read_bytes() == ("\n".join(lines) + "\n").encode()
 
 
 def test_uninstall_preserves_unmanaged_files_and_refuses_wrong_launcher(tmp_path, monkeypatch):

@@ -240,14 +240,16 @@ def combine(output: Path) -> None:
             raise ValueError("Portable checksum mismatch")
     (output / "worker-artifacts.json").write_text(json.dumps(manifest, indent=2) + "\n")
     sums = output / "SHA256SUMS"
-    previous = sums.read_text() if sums.exists() else ""
+    previous = sums.read_text(encoding="utf-8") if sums.exists() else ""
     previous = "\n".join(
         line for line in previous.splitlines() if "OrionRemote-" not in line
     )
     sums.write_text(
         previous
         + ("\n" if previous else "")
-        + "".join(f"{a['sha256']}  {a['filename']}\n" for a in manifest["artifacts"])
+        + "".join(f"{a['sha256']}  {a['filename']}\n" for a in manifest["artifacts"]),
+        encoding="utf-8",
+        newline="\n",
     )
 
 

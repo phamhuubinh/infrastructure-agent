@@ -247,7 +247,14 @@ def build(
             shutil.copy2(wheel, root / wheel.name)
             shutil.copytree(ui, root / "ui")
             shutil.copy2(repository / "scripts/release/payload.py", root / "payload.py")
-            shutil.copy2(repository / "scripts/release" / installer, root / installer)
+            installer_source = repository / "scripts/release" / installer
+            if platform == "linux-x86_64":
+                # A Windows checkout can have CRLF even for the Linux installer.
+                (root / installer).write_bytes(
+                    installer_source.read_bytes().replace(b"\r\n", b"\n")
+                )
+            else:
+                shutil.copy2(installer_source, root / installer)
             shutil.copy2(
                 repository / "scripts/refactor/locks/core.txt", root / "core.txt"
             )
