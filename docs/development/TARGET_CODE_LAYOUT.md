@@ -1,6 +1,6 @@
 # Target code responsibilities
 
-The redesign reuses the current module boundaries. This tree maps responsibilities;
+The source uses the module boundaries below. This tree maps responsibilities;
 it does not request directory renames or a rewrite.
 
 ```text

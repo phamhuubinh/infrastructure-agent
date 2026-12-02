@@ -1,9 +1,6 @@
 # Configured Linux SSH commands
 
-The working tree implements an SSH adapter for the canonical
-`system.command.run/status/cancel` tools. Current source/fixture and native gates
-are recorded in [STATE.json](../refactor/STATE.json); a source description does not
-certify a released artifact, real SSH account or Linux process lifecycle.
+Orion supports explicitly configured Linux SSH targets via `system.command.run/status/cancel`. See [implementation status](../development/IMPLEMENTATION_STATUS.md) for native fixture and live deployment boundaries.
 
 ## Explicit server configuration
 

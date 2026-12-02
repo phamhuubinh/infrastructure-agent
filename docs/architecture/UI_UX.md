@@ -89,7 +89,7 @@ wins the race, the UI preserves completion. A lost observation never resubmits
 the model/tool loop. Settings exposes vendor profiles, doctor, scoped skills/jobs,
 MCP lifecycle and native session administration through the shared SDK.
 
-See [R13 evidence](../refactor/evidence/R13_SESSION_2026-11-01.md) for exact web
+See [R13 evidence](https://github.com/phamhuubinh/infrastructure-agent/blob/44e45406186ffc48a076d20ea689a6e19dcaabf4/docs/refactor/evidence/R13_SESSION_2026-11-01.md) for exact web
 fixture coverage and the remaining native/mobile/live acceptance limits.
 
 Switching devices opens the other workspace. An active Device Chat never silently

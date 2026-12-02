@@ -126,7 +126,7 @@ the tailnet. Funnel remains off.
 See [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve).
 
 Windows Host Mode also provides an opt-in Funnel setting for public HTTPS.
-Use the [Internet acceptance checklist](../refactor/INTERNET_ACCEPTANCE.md) for
+Use the [Internet acceptance checklist](INTERNET_ACCEPTANCE.md) for
 its Owner MFA prerequisites, outside-tailnet check and return to private Serve.
 
 Open the HTTPS origin in a browser and enter the Owner password and an unused

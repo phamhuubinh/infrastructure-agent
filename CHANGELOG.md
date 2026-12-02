@@ -2,14 +2,21 @@
 
 ## Unreleased
 
+- Move repository guidance to maintenance mode and consolidate current documentation.
+- Normalize archive installer and checksum line endings across Windows and Linux.
+- Run packaged Chromium and WebKit checks in CI. Remove the unused React Query dependency.
 - Use `tools.enable` to load request-scoped schemas from the canonical registry under ADR 0019.
 
-## 0.1.4
+## Source history
+
+Published binaries and their notes are listed in [GitHub Releases](https://github.com/phamhuubinh/infrastructure-agent/releases). Source milestones below may describe work without a corresponding binary release.
+
+### 0.1.4
 
 - Start Windows Desktop without opening a console and log managed backend startup failures.
 - Run authorized Windows Desktop commands against the explicit local target.
 
-## 0.1.3
+### 0.1.3
 
 - Paired Windows/Linux model-free worker, isolated browser automation and authenticated Remote Desktop.
 - Lightweight worker artifacts with native Linux/Windows CI and release smoke coverage.

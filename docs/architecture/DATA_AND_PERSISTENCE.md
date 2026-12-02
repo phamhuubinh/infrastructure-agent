@@ -92,7 +92,7 @@ models and binaries are outside the managed-data backup. Only restore trusted
 bundles. Retention preflights all matching bundles and deletes only validated owned
 files; it does not purge application history or migration snapshots. Failed
 exports/imports leave private unpublished staging directories for diagnosis.
-See [the v1 lifecycle contract](../refactor/DATA_LIFECYCLE.md) for exact boundaries.
+See [the v1 lifecycle contract](DATA_LIFECYCLE.md) for exact boundaries.
 
 Local blob operations reject redirected ancestors, symlinks, Windows reparse
 points, hard links and replacement of the open store's root. New bytes receive

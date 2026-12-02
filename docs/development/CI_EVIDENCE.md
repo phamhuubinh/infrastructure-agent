@@ -10,7 +10,7 @@ Kiểm `git diff` với mốc đã nghiệm thu để chọn những thành ph�
 | Quy trình phát hành Preview | Parse PowerShell/YAML, regression cập nhật và chạy đúng NSIS đã ký trên Windows cô lập |
 | Tài liệu | Kiểm link, lệnh mẫu và đối chiếu các bước với script |
 
-`CI`, `Windows CI` và `Release bundles` chỉ chạy khi được yêu cầu thủ công. Có thể dùng **Actions → Run workflow** cho các bộ kiểm hosted cần thiết. Preview dùng [quy trình build, ký và nghiệm thu local](PREVIEW_SIGNING.md). Stable vẫn dùng workflow phát hành thủ công trên `main`, với hai workflow CI thủ công đã đạt trên chính commit Stable.
+`CI`, `Windows CI` và `Release bundles` chỉ chạy khi được yêu cầu thủ công. Có thể dùng **Actions → Run workflow** cho các bộ kiểm hosted cần thiết. Preview dùng [quy trình build, ký và nghiệm thu local](../operations/PREVIEW_SIGNING.md). Stable vẫn dùng workflow phát hành thủ công trên `main`, với hai workflow CI thủ công đã đạt trên chính commit Stable.
 
 ## Điều tra các lượt tháng 11/2026
 

@@ -46,8 +46,9 @@ def bundled_root() -> Path:
         return packaged.resolve(strict=True)
     # Explicit source-checkout fallback, never a parent/global skill scan.
     repository = Path(__file__).resolve().parents[4]
-    if (repository / "REFACTOR_REQUEST.md").is_file():
-        return repository / "skills/builtin"
+    source = repository / "skills/builtin"
+    if (repository / "backend/pyproject.toml").is_file() and source.is_dir():
+        return source
     raise SkillError("bundled_packages_missing")
 
 

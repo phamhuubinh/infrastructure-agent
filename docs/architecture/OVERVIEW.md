@@ -33,13 +33,7 @@ Browser: Chat | Projects | Remote Control
                                   └── local system/files/process/browser/desktop
 ```
 
-The [consolidated baseline](BASELINE_2026-10-29.md) defines the current product
-boundary, amended by [ADR 0017](../decisions/0017-windows-linux-command-focus.md).
-Dedicated monitoring adapters are retired from the target. The
-[command family](SYSTEM_COMMANDS.md) is the primary Windows/Linux path and remains
-unimplemented. [Contracts](CONTRACTS.md) define data identities; the
-[implementation inventory](../development/IMPLEMENTATION_STATUS.md) records source
-evidence without claiming test success.
+The [product guide](../PRODUCT.md) describes Chat, Projects and Remote Control. The [command family](SYSTEM_COMMANDS.md) is implemented for eligible Windows/Linux targets. [Contracts](CONTRACTS.md) define data identities and [implementation status](../development/IMPLEMENTATION_STATUS.md) records verification.
 
 ## Responsibility split
 
@@ -94,10 +88,7 @@ See [Context](CONTEXT_AND_MEMORY.md), [Project](PROJECT_RUNTIME.md),
 
 ## Local-first implementation baseline
 
-Reuse the current Python backend, provider adapters, SQLite persistence, local
-blob/document storage and TypeScript UI. Local learned embeddings and hybrid
-retrieval are configured capabilities. A separate vector service, broker, cloud
-control plane or new framework is not required by the redesign.
+The backend is Python with SQLite and local document/blob storage. The shared UI is TypeScript. E5 and hybrid retrieval are optional. The default runtime needs no separate vector service, broker or cloud control plane.
 
 The default server binds loopback. Remote browser access is an explicit owner
 authentication boundary behind HTTPS. Workers connect outward to a reachable
@@ -108,7 +99,4 @@ Model inference may be local or remote through the existing provider adapter.
 
 MCP proxies join the registry before freeze. Connecting/disconnecting devices does
 not add model tools dynamically; a stable endpoint family resolves live devices.
-Skills, when implemented, join context as trusted bounded task instructions and
-must not bypass the registry. Background work calls the same runtime with explicit
-scope. [Reconciliation](../development/REBUILD_GUIDE.md) starts with source
-verification and reuse rather than a destructive rebuild.
+Skills join context as bounded task instructions under the same registry and permissions. Background work calls the same runtime with explicit scope.

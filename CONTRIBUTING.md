@@ -1,54 +1,20 @@
 # Contributing
 
-Orion is being shaped around a small set of product invariants rather than compatibility with an older agent protocol.
+Orion is in maintenance mode. Scope contributions to a reproducible defect, security, compatibility, stability or an explicitly requested change. Include the symptoms, affected platforms, cause and checks performed. Preserve application data and existing API, installer, worker and updater contracts where practical.
 
-Before changing architecture, read:
+## Develop and verify
 
-- `docs/PRODUCT.md`
-- `docs/architecture/OVERVIEW.md`
-- `docs/architecture/MODEL_TOOL_LOOP.md`
-- `docs/architecture/TOOL_SYSTEM.md`
-- `docs/architecture/RAG_AND_PROJECT_KNOWLEDGE.md`
-- `docs/development/ENGINEERING_RULES.md`
+Use the pinned Python and Node versions. From the repository root run the commands relevant to your change.
 
-## Engineering expectations
-
-Changes should:
-
-- preserve one Chat/Project runtime;
-- keep tool choice model-driven;
-- avoid semantic routing heuristics before the model;
-- register tools through one registry;
-- return structured tool results to the model loop;
-- keep project data isolated by project scope;
-- keep provider details behind model adapters;
-- prefer local dependencies and local persistence;
-- include focused tests for behavior changed.
-
-## Quality checks
-
-Use Python from `.python-version` and Node from `.node-version` for CI parity.
-The same entry point runs from PowerShell and Linux shells.
-
-```text
+```sh
 python scripts/refactor/dev.py doctor
 python scripts/refactor/dev.py bootstrap
 python scripts/refactor/dev.py check
 python scripts/refactor/dev.py build
 ```
 
-Bootstrap installs the hash-verified Python development lock in `.venv` and
-installs the UI through `npm ci`. Use `--backend-only` to omit UI steps.
-Linux runs the full backend suite and, with the UI enabled, the installer
-lifecycle check. Windows runs the native regression suite plus the shared
-static and UI checks. The Linux suite owns the POSIX installer tests.
+Consult [Testing](docs/development/TESTING.md) for platform-specific checks and how to regenerate the OpenAPI and TypeScript SDK. When a dependency change requires a lock update, use `python scripts/refactor/dev.py lock` and review the affected platform markers and hashes.
 
-`build` writes backend and worker wheels to `release-work/dist` and the UI
-bundle to `ui/dist/client`. `package` builds the checked release archives and
-checksums from a clean checkout. It runs locally and does not publish them.
+Read the [repository instructions](AGENTS.md), [engineering rules](docs/development/ENGINEERING_RULES.md) and contracts for the paths you change. Keep diffs focused. Check dynamic consumers before retiring code. Exclude user data, credentials and build output from contributions.
 
-The lock generator uses `uv 0.13.6`. After changing dependencies, run
-`python scripts/refactor/dev.py lock`, review the platform markers and
-distribution hashes, and rerun bootstrap and checks.
-
-Do not change repository history or publish changes unless explicitly requested.
+Open a PR with the checks run and any verification limits. Maintainers run CI for the commit under review. Follow the [CI and release procedure](docs/development/CI_EVIDENCE.md) for publication.

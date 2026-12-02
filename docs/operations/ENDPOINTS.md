@@ -1,6 +1,6 @@
 # Paired Windows/Linux endpoints
 
-> The R08 working tree implements the [command runner](../architecture/SYSTEM_COMMANDS.md) for explicitly enabled paired workers. Packaged release/native-platform acceptance remains separate; consult [current evidence](../refactor/STATE.json) when judging an artifact.
+> Paired workers support the [command runner](../architecture/SYSTEM_COMMANDS.md) when explicitly enabled. See [implementation status](../development/IMPLEMENTATION_STATUS.md) for platform and artifact verification.
 
 Enable server support with `ORION_ENDPOINTS=1` and restart Orion. Existing local
 loopback mode remains login-free. Remote deployment uses the HTTPS Remote Access

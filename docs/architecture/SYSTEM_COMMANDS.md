@@ -6,7 +6,7 @@ Target contract accepted by the user's 2026-10-29 request and
 [ADR 0017](../decisions/0017-windows-linux-command-focus.md). This command family
 is implemented for explicitly enabled paired workers in the R08 working tree.
 Source-level Windows process fixtures and backend/UI regression are recorded in
-[R08 evidence](../refactor/evidence/R08_SESSION_2026-10-30.md). Packaged artifact
+[R08 evidence](https://github.com/phamhuubinh/infrastructure-agent/blob/44e45406186ffc48a076d20ea689a6e19dcaabf4/docs/refactor/evidence/R08_SESSION_2026-10-30.md). Packaged artifact
 acceptance (R25), native Linux (R26) and real SSH/Linux execution remain separate gates. The R09 working tree now
 includes a configured stdio SSH helper/router; see
 [SSH operations](../operations/SSH_COMMANDS.md) and current evidence.
@@ -154,9 +154,7 @@ arguments/prompts; do not invent secret substitution that current code lacks.
 
 ## Delivery and acceptance
 
-Implement the shared schema/tool lifecycle, target resolution and permissions
-before OS adapters. Then validate worker commands on native Windows/Linux and
-the configured Linux SSH path, including:
+For changes to this contract, test target resolution, the shared lifecycle and permissions on the affected native Windows/Linux or configured SSH path. Cover:
 
 - same-runtime first-turn tool exposure, exact target binding and offline errors;
 - PowerShell/cmd/sh/bash availability, cwd/paths with spaces, Unicode, pipelines,
@@ -165,11 +163,8 @@ the configured Linux SSH path, including:
   capability/OS ceiling; no lexical read-only classifier;
 - bounded output/stream buffers, long commands, process-tree timeout/cancel,
   disconnect uncertainty and no replay;
-- scoped command handles, temporary-worker exit/expiry and protected audit;
-- removal of dedicated monitoring adapters from active registration/configuration
-  as an explicit source migration, without removing unrelated tools.
+- scoped command handles, temporary-worker exit/expiry and protected audit.
 
 Existing specialized read helpers and manual desktop/browser/file views may remain
 secondary conveniences; they must not be prerequisites for executing a command.
-See [current task state](../refactor/STATE.json) and
-[R08 implementation contract](../refactor/COMMAND_LIFECYCLE.md) for evidence and gaps.
+See [implementation status](../development/IMPLEMENTATION_STATUS.md) and the [command lifecycle](COMMAND_LIFECYCLE.md).

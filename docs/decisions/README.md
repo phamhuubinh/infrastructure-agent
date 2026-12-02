@@ -1,8 +1,6 @@
 # Architecture decisions
 
-[ADR 0018](0018-clean-slate-cross-platform-refactor.md) defines the current
-clean-slate/multiplatform/three-provider refactor. Prior decisions remain inputs
-only where compatible with the master request.
+The index records architectural decisions and their historical context. Superseded scope is recorded for traceability. [AGENTS.md](../../AGENTS.md) governs maintenance.
 
 [ADR 0016](0016-single-runtime-redesign.md) consolidates the product boundary;
 [ADR 0017](0017-windows-linux-command-focus.md) amends OS scope to Windows/Linux

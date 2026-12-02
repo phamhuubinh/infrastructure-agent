@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document defines the canonical data contracts shared by Chat, Project, Device Chat, model adapters, tools, and document/RAG services. The current product boundary is the [2026-10-29 baseline](BASELINE_2026-10-29.md).
+This document defines the canonical data contracts shared by Chat, Project, Device Chat, model adapters, tools, and document/RAG services. See [Product](../PRODUCT.md) for the client and runtime boundaries.
 
 These contracts are architectural identities. Provider adapters, API DTOs, persistence rows, and integration-specific objects may have different physical representations, but they must map into these concepts without changing their semantics.
 

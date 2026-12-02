@@ -3,9 +3,9 @@
 ## Role
 
 R12 adds native owner credentials, durable request admission and a generated
-shared owner SDK. See [native access](../refactor/NATIVE_AUTH.md),
-[SDK contract](../refactor/SDK.md) and
-[dated implementation evidence](../refactor/evidence/R12_SESSION_2026-10-31.md).
+shared owner SDK. See [native access](NATIVE_AUTH.md),
+[SDK contract](SDK.md) and
+[dated implementation evidence](https://github.com/phamhuubinh/infrastructure-agent/blob/44e45406186ffc48a076d20ea689a6e19dcaabf4/docs/refactor/evidence/R12_SESSION_2026-10-31.md).
 Browser cookies/Origin and endpoint-worker credentials retain separate boundaries.
 New consumers admit through `/api/sessions/{id}/requests` with a client UUID,
 then observe `/api/requests/{id}/event-page` or `/stream`; reconnecting observation

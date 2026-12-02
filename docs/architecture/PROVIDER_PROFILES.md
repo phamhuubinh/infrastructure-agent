@@ -1,10 +1,8 @@
 # AI providers — DeepSeek, Claude và OpenAI
 
-## 1. Phạm vi được chốt
+## 1. Provider hiện có
 
-Đợt refactor bắt buộc ba vendor này. Không yêu cầu Gemini, Ollama, mọi gateway,
-mọi SaaS API hoặc mọi model từng tồn tại. Model ID là profile/config, không hardcode
-tên “latest”, giá hoặc kích thước context chưa xác minh.
+Orion hỗ trợ DeepSeek, Claude và OpenAI. Model ID, khả năng và giới hạn lấy từ profile đã cấu hình.
 
 | Vendor | Adapter tối thiểu | Nghiệm thu |
 | --- | --- | --- |
@@ -12,9 +10,7 @@ tên “latest”, giá hoặc kích thước context chưa xác minh.
 | Claude | Anthropic Messages native | Content/tool_use/tool_result, stream deltas, stop/usage và provider state hợp lệ |
 | OpenAI | Responses native; Chat Completions-compatible là đường tương thích riêng | Typed Responses events không dùng lại nguyên Chat Completions parser |
 
-Không cần hiện thực mọi wire format của cùng vendor. Bắt buộc chọn đường hoạt
-động được cho chat/tool/stream và giữ adapter extensible. Thêm vendor về sau
-không sửa ChatRuntime hoặc nhân đôi tool authorization.
+Provider wire format stays behind its adapter. Runtime and tool authorization remain shared.
 
 ## 2. Contract adapter
 
