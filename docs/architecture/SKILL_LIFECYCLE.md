@@ -8,7 +8,7 @@ package files alone are not acceptance evidence.
 
 Support bundled, explicitly installed user and bound Project packages. Never scan
 development/global Codex skills or arbitrary parent directories. The development
-orion-refactor/Graphify skills are not product packages. Skill content cannot grant
+Development tooling skills are outside the product catalog. Skill content cannot grant
 tool permissions, change a scope, execute a script or create a new model/agent.
 
 Validate bounded SKILL.md frontmatter, product audience, semantic version, name,

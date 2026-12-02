@@ -1,5 +1,9 @@
 # Installation
 
+## Release channels
+
+Windows desktop Preview 0.1.8 is the latest published desktop installer. Stable 0.1.2 contains older server archives. Use the release checksums and the [update and recovery procedure](WINDOWS_UPDATES.md). The current source version is 0.1.5 and includes later maintenance fixes. Verify asset availability on the [Releases page](https://github.com/phamhuubinh/infrastructure-agent/releases).
+
 ## Windows desktop app
 
 The Windows x64 desktop build includes WebView2 integration and a bundled Orion
@@ -32,8 +36,7 @@ and worker pairing with the exact frozen binaries. Build the backend wheel with 
 `scripts/desktop/portable.py` packages the app, WebView2 loader and exact sidecar
 files into a checksummed ZIP. For a private unsigned installer, run
 `npm run desktop:build -- --debug --bundles nsis --no-sign`.
-Local debug evidence and artifact identities are
-recorded in [the R15 session](../refactor/evidence/R15_SESSION_2026-11-10.md).
+See [implementation status](../development/IMPLEMENTATION_STATUS.md) for current validation boundaries.
 
 ## CLI and web installation from a release
 
@@ -119,7 +122,7 @@ to that commit. The workflow uses `gh release create`, so an existing release ne
 a separate reviewed asset-update operation.
 
 For package checks during development, use [the testing guide](../development/TESTING.md).
-Use [the local Preview runbook](../refactor/PREVIEW_SIGNING.md) for personal Windows Preview builds.
+Use [the local Preview runbook](PREVIEW_SIGNING.md) for personal Windows Preview builds.
 
 ## Lightweight endpoint installation
 

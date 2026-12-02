@@ -1,9 +1,5 @@
 # Product
 
-> Current full-product target is [DESIGN.md](refactor/DESIGN.md) under
-> [REFACTOR_REQUEST.md](../REFACTOR_REQUEST.md): DeepSeek/Claude/OpenAI, Windows app,
-> Linux headless CLI/service, web and Android/iOS clients sharing one runtime.
-> Existing detailed sections below are migration inputs where compatible.
 
 ## Mission
 
@@ -11,11 +7,7 @@ Orion is a local-first assistant for personal and technical work, accessible thr
 a browser. One main model/runtime reasons over conversation, project knowledge and
 tool results. Customer devices are execution targets, not additional AI agents.
 
-This is the target product for the [2026-10-29 redesign](architecture/BASELINE_2026-10-29.md).
-The latest amendment prioritizes Windows/Linux commands and removes dedicated
-Grafana/Zabbix integrations from the target product (ADR 0017).
-Source coverage and remaining verification are tracked separately in the
-[implementation inventory](development/IMPLEMENTATION_STATUS.md).
+Orion uses a shared backend for Windows, Linux, web and native mobile clients. See [implementation status](development/IMPLEMENTATION_STATUS.md) for verification by platform.
 
 ## Primary navigation
 
@@ -38,8 +30,7 @@ existing Device Chat.
 
 ## Chat and Projects
 
-Users state their goals without choosing tools or enabling a RAG mode. All
-registered model-callable tool schemas are available on the first model turn.
+Users state their goals without choosing tools or enabling a RAG mode. The model uses `tools.enable` to request capability schemas for the current request.
 The model can answer directly, retrieve documents, calculate, research the web,
 inspect configured infrastructure, or combine sources in the same loop.
 
@@ -61,10 +52,7 @@ The landing page provides:
 - one-use temporary pairing code with expiry;
 - devices with display name, OS, online/offline state, capabilities and last seen.
 
-The redesign prioritizes **Chat | Commands | Connection** in the device workspace.
-Commands shows execution activity and bounded stdout/stderr. Existing Desktop,
-Files, Processes and Browser views remain secondary conveniences, not prerequisites
-for OS commands. Device Chat remains accessible offline; unavailable tools report
+The device workspace contains **Chat, Desktop, Files, Processes, Browser and Connection**. Commands submitted in Device Chat expose execution activity and bounded output. Device Chat remains accessible offline; unavailable tools report
 a bounded error. Manual desktop
 control is a direct owner action with its own control-session authorization,
 separate from model-call mutation approval.
@@ -92,8 +80,7 @@ after checking active requests and runs.
 
 Tools are schema-defined operations. Skills are reusable task instructions that
 use those tools; they have no independent AI runtime and grant no additional
-permission. The skill-loading contract is a design target, not a verified current
-feature. MCP connects external tools to the canonical registry.
+permission. The [skill lifecycle](architecture/SKILL_LIFECYCLE.md) covers bundled and installed packages. MCP connects external tools to the canonical registry.
 
 Each Chat, Project and Device Chat has its own persisted permission:
 
@@ -117,8 +104,7 @@ Arbitrary command text is mutation-capable: read_only/scheduler cannot dispatch 
 confirm approves an exact command payload; auto uses explicit target command
 capability and OS rights. No keyword/model read-only classifier, implicit elevation
 or target switching is added. cwd/file-tool roots are not a shell sandbox.
-These tools are design-only; current restricted worker/SSH operations require
-a source migration before generic command execution is available.
+
 
 ## Knowledge and evidence
 
@@ -146,7 +132,4 @@ customer worker does not host inference.
 
 ## Completion boundary
 
-Complete the [acceptance criteria](development/ACCEPTANCE_CRITERIA.md) for any
-implementation change. Closing an old issue resets planning; it does not certify
-a feature or delete existing source. This documentation redesign changes the
-specification and reconciliation plan, not runtime behavior.
+Use the [acceptance criteria](development/ACCEPTANCE_CRITERIA.md) for maintenance changes and the [verification record](development/IMPLEMENTATION_STATUS.md) for evidence and limits.

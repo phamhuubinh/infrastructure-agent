@@ -4,7 +4,7 @@ Preview được build, ký và nghiệm thu trên máy local. GitHub Release l�
 
 ## Build từ commit sạch
 
-Cần Windows x64, PowerShell 7, Python và Node theo các pin trong repo, Rust theo `ui/src-tauri/rust-toolchain.toml`, bộ công cụ Windows cho target x64, Windows SDK SignTool và GitHub CLI đã xác thực. Dùng checkout mới cho mỗi ứng viên để build không lấy nhầm wheel, sidecar hoặc NSIS cũ. Chạy các bài kiểm theo [phạm vi thay đổi](CI_EVIDENCE.md).
+Cần Windows x64, PowerShell 7, Python và Node theo các pin trong repo, Rust theo `ui/src-tauri/rust-toolchain.toml`, bộ công cụ Windows cho target x64, Windows SDK SignTool và GitHub CLI đã xác thực. Dùng checkout mới cho mỗi ứng viên để build không lấy nhầm wheel, sidecar hoặc NSIS cũ. Chạy các bài kiểm theo [phạm vi thay đổi](../development/CI_EVIDENCE.md).
 
 Trên máy build, dùng bản CER và SHA-256 đã lưu từ buổi thiết lập chứng chỉ Orion Preview. Nếu cần mở lại PFX gốc, dùng trình nhập chứng chỉ Windows dưới tài khoản người ký và chọn **Current User → Personal**. Giữ PFX và mật khẩu trong kho riêng. Chỉ chuyển CER công khai sang guest.
 
@@ -48,7 +48,7 @@ Bài nghiệm thu kiểm Authenticode, timestamp, signer pin, SHA-256 và phiên
        -InstallerSha256 $installerSha256 -TrustPreviewCertificate
    ```
 
-2. Trong cửa sổ bảo trì do chủ máy chọn, xác minh [backup và rollback](UPGRADE_8EB4AD2.md). `upgrade_readiness.py --snapshot <thư-mục-backup> --online-only` ghi nhận cả cấu hình Serve/Funnel đang dùng. Chạy `upgrade_readiness.py --verify <snapshot>` trước khi chủ máy dừng Host sạch và cài đúng NSIS vào vị trí mặc định `%LOCALAPPDATA%\Orion` dưới cùng tài khoản. Mở lại Orion và xác minh Chat, Projects và Owner MFA.
+2. Trong cửa sổ bảo trì do chủ máy chọn, xác minh [backup và rollback](WINDOWS_UPDATES.md). `upgrade_readiness.py --snapshot <thư-mục-backup> --online-only` ghi nhận cả cấu hình Serve/Funnel đang dùng. Chạy `upgrade_readiness.py --verify <snapshot>` trước khi chủ máy dừng Host sạch và cài đúng NSIS vào vị trí mặc định `%LOCALAPPDATA%\Orion` dưới cùng tài khoản. Mở lại Orion và xác minh Chat, Projects và Owner MFA.
 3. Chọn **Preview** trong **Cài đặt → Cập nhật Orion** nếu ứng dụng đang ở kênh khác. Những lần sau, bấm **Cập nhật ngay → Đồng ý**. Orion tự tải, xác minh, sao lưu, cài và rollback từ giao diện.
 
 Nếu nghi khóa bị lộ, dừng phát hành Preview và bỏ trust của đúng chứng chỉ cũ trên các máy đã bootstrap. Ứng dụng ghim fingerprint của chứng chỉ khi build, nên việc đổi chứng chỉ cần bootstrap mới.

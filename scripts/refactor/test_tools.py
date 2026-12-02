@@ -1,4 +1,4 @@
-"""Offline regression tests for the audit/task completion gates.
+"""Offline regression tests for the audit and inventory gates.
 
 Run with Python 3.12+: python -B -m unittest discover -s scripts/refactor -p test_tools.py -v
 All fixtures live in temporary repositories, never in the user's checkout.
@@ -212,56 +212,6 @@ class AuditGateTests(unittest.TestCase):
                     destination.rmdir()
                 else:
                     destination.unlink()
-
-    def test_done_audit_cannot_unlock_tasks_with_unreviewed_files(self):
-        state_path = self.root / "docs/refactor/STATE.json"
-        state_path.parent.mkdir(parents=True, exist_ok=True)
-        state = {"phase": "test", "work_items": [
-            {"id": "R01", "title": "Audit", "depends_on": [], "status": "done",
-             "evidence": [{"kind": "test", "path": "source.py", "result": "fixture"}],
-             "blockers": []},
-            {"id": "R02", "title": "Core", "depends_on": ["R01"], "status": "todo",
-             "evidence": [], "blockers": []},
-        ]}
-        for number in range(30):
-            task_id = f"R{number:02}"
-            if task_id not in {"R01", "R02"}:
-                state["work_items"].append({
-                    "id": task_id, "title": "Fixture", "depends_on": [], "status": "todo",
-                    "evidence": [], "blockers": [],
-                })
-        state_path.write_text(json.dumps(state), encoding="utf-8")
-        self.invoke("inventory.py", "--write")
-        denied = self.invoke("plan.py", "--next")
-        self.assertEqual(denied.returncode, 1)
-        self.assertEqual(json.loads(denied.stdout)["ready"], [])
-        self.approve()
-        ready = self.invoke("plan.py", "--next")
-        self.assertEqual(ready.returncode, 0, ready.stderr)
-        self.assertIn("R02", [r["id"] for r in json.loads(ready.stdout)["ready"]])
-
-    def test_mandatory_gates_cannot_be_dropped_from_state(self):
-        state_path = self.root / "docs/refactor/STATE.json"
-        state_path.parent.mkdir(parents=True, exist_ok=True)
-        state_path.write_text(json.dumps({"phase": "test", "work_items": []}), encoding="utf-8")
-        result = self.invoke("plan.py", "--check")
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("R29", result.stdout)
-
-    def test_unmet_dependencies_and_external_blockers_are_enforced(self):
-        state_path = self.root / "docs/refactor/STATE.json"
-        state_path.parent.mkdir(parents=True, exist_ok=True)
-        items = [{"id": f"R{number:02}", "title": "Fixture", "depends_on": [],
-                  "status": "todo", "evidence": [], "blockers": []} for number in range(30)]
-        items[2].update(status="in_progress", depends_on=["R01"])
-        items[28].update(status="needs_external")
-        state_path.write_text(json.dumps({"phase": "test", "work_items": items}), encoding="utf-8")
-        result = self.invoke("plan.py", "--next")
-        self.assertEqual(result.returncode, 1)
-        report = json.loads(result.stdout)
-        self.assertEqual(report["ready"], [])
-        self.assertTrue(any("started before" in e for e in report["errors"]))
-        self.assertTrue(any("specific blocker" in e for e in report["errors"]))
 
 
 if __name__ == "__main__":

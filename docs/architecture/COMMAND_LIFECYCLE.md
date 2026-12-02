@@ -1,10 +1,6 @@
-# R08 implementation contract
+# Command lifecycle
 
-This defines the R08 implementation boundary. Current checks and remaining
-native/artifact gates are recorded in STATE.json and R08 session evidence.
-
-Use the paired outbound worker transport for R08. A configured SSH transport is
-R09. The control plane never implicitly executes a command locally. Add an
+The paired transport uses an outbound worker connection. For SSH targets, see [SSH configuration](../operations/SSH_COMMANDS.md). The control plane never implicitly executes a command locally. Add an
 explicit worker command capability, disabled by default and independent of file
 roots or application aliases. Report actual available PowerShell/cmd/sh/bash
 executables; never silently substitute shells. Do not add a read-only classifier.

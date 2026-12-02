@@ -1,12 +1,6 @@
-# Nâng cấp Windows từ checkpoint 8eb4ad2
+# Cập nhật và khôi phục Orion trên Windows
 
-Quy trình hiện hành nằm ở mục [Preview và Stable](#preview-và-stable). Chỉ dùng bộ cài đã ký từ quy trình phát hành để cài bootstrap. Các đường dẫn checkpoint `5a9e1aa` dưới đây là bằng chứng nghiệm thu lịch sử.
-
-- Bộ cài Windows x64 preview chưa ký tại `release-work/mobile-runtime-5a9e1aa/Orion_0.1.5_x64_mobile-runtime-preview-setup.exe`.
-- SHA-256 `8E753FD7182142039CBAC474DBECAECAC14C9D94E444F286F917794AE6635982`.
-- Backup trực tuyến đã kiểm khôi phục tại `C:/Users/phamg/AppData/Local/OrionRecovery/before-upgrade-8eb4ad2-20261123-205410`. Kịch bản chụp lại một backup trong cửa sổ bảo trì trước cài.
-
-Ứng viên đi cùng các bước [nghiệm thu Internet](INTERNET_ACCEPTANCE.md). Chi tiết benchmark và kiểm thử nằm trong [nhật ký](EXECUTION_LOG.md). Các backup trước được ghi ở các mục lịch sử của nhật ký.
+Dùng bộ cài đã ký từ kênh phát hành phù hợp. Kiểm tra SHA-256 và chữ ký trước khi cập nhật. [Nghiệm thu Internet](INTERNET_ACCEPTANCE.md) áp dụng khi Host dùng Serve hoặc Funnel.
 
 ## Nghiệm thu tại cửa sổ bảo trì
 
@@ -17,8 +11,8 @@ Quy trình hiện hành nằm ở mục [Preview và Stable](#preview-và-stable
 
 - `scripts/windows/upgrade_readiness.py --snapshot <thư-mục-cha>` chụp backup và diễn tập phục hồi vào thư mục mới. `--verify <backup>` kiểm hash, SQLite, dữ liệu Chat, Owner state và khả năng giải mã DPAPI.
 - Khi chỉ sao lưu trực tuyến, thêm `--online-only` để ghi nhận cấu hình Serve/Funnel đang chạy. Kịch bản cài bảo trì dùng chế độ mặc định.
-- `scripts/windows/upgrade_acceptance.py --backup <backup-mới> --payload <payload>` đối chiếu các tệp ứng dụng, mọi hàng SQLite trước lần mở đầu, credential/blobs, cấu hình Host, autostart và Serve. Lệnh cần `PYTHONPATH=F:/Orion/backend/src`.
-- Đã chạy bộ kiểm sau cài trên payload và SQLite sao chép vào thư mục cô lập. Ca đúng đạt, ca thay đổi Chat trên bản sao bị phát hiện. Đã kiểm guard khi thiếu `-MaintenanceWindow`. Các bài runtime, Chat UI, frozen smoke và benchmark còn bằng chứng hợp lệ tại nhật ký checkpoint trước.
+- `scripts/windows/upgrade_acceptance.py --backup <backup-mới> --payload <payload>` đối chiếu các tệp ứng dụng, mọi hàng SQLite trước lần mở đầu, credential/blobs, cấu hình Host, autostart và Serve. Chạy với interpreter đã cài backend từ checkout hiện tại.
+
 
 Sau lần mở đầu, backend có thể ghi thêm trạng thái phiên hoặc dữ liệu. Bộ kiểm toàn bộ hàng dùng cho giai đoạn trước lần mở đầu, với snapshot vừa chụp trong cùng cửa sổ bảo trì.
 

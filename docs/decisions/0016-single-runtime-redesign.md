@@ -2,7 +2,7 @@
 
 ## Status
 
-Current target decision, 2026-10-29, following the user's request to redesign
+Historical design decision, 2026-10-29, following the user's request to redesign
 Orion and retire the old issue backlog. Amended later the same day by
 [ADR 0017](0017-windows-linux-command-focus.md), which prioritizes Windows/Linux
 commands and retires dedicated monitoring adapters. The documentation set expresses this
@@ -16,7 +16,7 @@ Projects hold context, instructions, documents and history; remote machines are
 model-free workers/connections. Device Chat reuses ChatRuntime with server-owned
 endpoint binding and no Project/ordinary Chat data.
 
-The [consolidated baseline](../architecture/BASELINE_2026-10-29.md) defines the
+The [consolidated baseline](https://github.com/phamhuubinh/infrastructure-agent/blob/44e45406186ffc48a076d20ea689a6e19dcaabf4/docs/architecture/BASELINE_2026-10-29.md) defines the
 whole product boundary. Preserve compatible detailed contracts from ADRs 0001–0015:
 
 - direct first-model-turn canonical registry schemas, no semantic pre-router or
@@ -51,9 +51,9 @@ documentation redesign, not a destructive rebuild or a statement that every
 existing component is production-ready.
 
 The [implementation inventory](../development/IMPLEMENTATION_STATUS.md) records
-inspected source. [Reconciliation](../development/REBUILD_GUIDE.md) and
+inspected source. [Reconciliation](https://github.com/phamhuubinh/infrastructure-agent/blob/44e45406186ffc48a076d20ea689a6e19dcaabf4/docs/development/REBUILD_GUIDE.md) and
 [acceptance](../development/ACCEPTANCE_CRITERIA.md) guide future implementation.
 
 Issue #162 was closed as not_planned for a planning reset, not verified completion.
-See the [reset record](../development/GITHUB_RESET_2026-10-29.md). Local working
+See the [reset record](https://github.com/phamhuubinh/infrastructure-agent/blob/44e45406186ffc48a076d20ea689a6e19dcaabf4/docs/development/GITHUB_RESET_2026-10-29.md). Local working
 documentation has not been committed or pushed by this task.

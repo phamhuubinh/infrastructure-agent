@@ -13,7 +13,7 @@ orion web
 
 Check the active model profile's provider, protocol, endpoint, model ID,
 credentials and reachability from the Orion process. A model failure becomes an
-explicit request failure. See [provider profiles](../refactor/PROVIDERS.md).
+explicit request failure. See [provider profiles](../architecture/PROVIDER_PROFILES.md).
 
 ## Model never calls a registered tool
 

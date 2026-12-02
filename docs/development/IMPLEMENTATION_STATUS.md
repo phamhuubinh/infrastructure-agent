@@ -1,21 +1,26 @@
-# Implementation status
+# Implementation and verification status
 
-[STATE.json](../refactor/STATE.json) tracks acceptance gates and dated evidence.
-The [execution log](../refactor/EXECUTION_LOG.md) records host and release checks.
+Orion is in maintenance mode. Install and operate it using the [current documentation](../README.md). The historical task graph and intermediate reports are available at the [pre-handover commit](https://github.com/phamhuubinh/infrastructure-agent/tree/44e45406186ffc48a076d20ea689a6e19dcaabf4/docs/refactor).
 
-| Area | Current implementation | Verification boundary |
+| Area | Implemented behavior | Verification and limits |
 | --- | --- | --- |
-| Runtime and tools | [ChatRuntime](../../backend/src/orion/chat/runtime.py) serves Chat, Projects and Device Chat. Tool-capable profiles can enable request-local schemas through [tools.enable](../../backend/src/orion/tool_runtime/lazy.py). | Runtime, scope, tool discovery, and mutation policy have automated tests. |
-| Providers | [DeepSeek, Claude and OpenAI adapters](../../backend/src/orion/models/providers/factory.py). | Protocol fixtures are available. R22–R24 track live provider acceptance. |
-| Project RAG | [KnowledgeService](../../backend/src/orion/knowledge/service.py) stores and retrieves scoped documents. Lexical retrieval is the default. Hybrid E5 retrieval requires explicit configuration and provisioned model assets. | Scope, persistence, and retrieval have automated tests. |
-| OS commands | [Command service](../../backend/src/orion/application/commands.py) provides run/status/cancel for eligible local, paired worker, and configured SSH targets. [Linux SSH probes](../../backend/src/orion/tool_runtime/infrastructure.py) remain available when configured. | Target policy, command lifecycle and verification vary by platform and transport. |
-| Skills and MCP | [Skill catalog and loader](../../backend/src/orion/skills/service.py), and [MCP manager](../../backend/src/orion/integrations/mcp/manager.py) for configured stdio/HTTP servers. | Automated lifecycle and permission fixtures cover both integrations. |
-| Scheduler | [Scheduler engine](../../backend/src/orion/scheduler/engine.py) runs scheduled requests under read-only policy. | Scheduling and policy have automated tests. |
-| Remote access | [Remote browser and desktop Host Mode](../operations/REMOTE_ACCESS.md), native client enrollment, and [paired workers](../operations/ENDPOINTS.md). | Deployment acceptance depends on the actual configuration, network and client. |
-| Windows desktop | Bundled backend and Windows Preview installer/updater. | The execution log records local 0.1.8 updater acceptance. |
-| Linux | [Headless CLI and service](../operations/HEADLESS.md) plus server and worker archive build paths. | R26 records native Linux checks on named snapshots. |
-| Mobile | Android and iOS clients connect to the same backend. | R27 records Android emulator checks. R28 records simulator launch evidence and outstanding iOS functional checks. |
+| Runtime and tools | One [ChatRuntime](../../backend/src/orion/chat/runtime.py) serves Chat, Projects and Device Chat. Tool-capable profiles load request-local schemas via `tools.enable`. | Automated tests cover scope, discovery and mutation policy. |
+| Providers | [DeepSeek, Claude and OpenAI adapters](../../backend/src/orion/models/providers/factory.py), plus a Chat Completions-compatible profile. | Protocol fixtures cover tool round trips and streaming. Live provider quality requires separate evidence. |
+| Project RAG | [Scoped document retrieval](../../backend/src/orion/knowledge/service.py), with lexical retrieval by default and optional hybrid E5. | Isolation and citation tests passed. The CPU E5 benchmark ran with the pinned model. |
+| OS commands | [Run/status/cancel](../architecture/SYSTEM_COMMANDS.md) on eligible Windows, paired worker and configured Linux SSH targets. | Windows/Linux fixtures cover lifecycle and policy. A particular SSH host still needs deployment acceptance. |
+| Skills, MCP and scheduler | [Skill catalogs](../architecture/SKILL_LIFECYCLE.md), configured stdio/HTTP MCP and [read-only scheduler](../architecture/SCHEDULER.md). | Lifecycle, authorization and scheduler tests passed. |
+| Windows, Linux and Web | Bundled Windows desktop Host, Windows/Linux server archives and CLI, packaged browser UI. | Clean archive install and restart, UI, CLI and data-preserving uninstall were exercised on Windows and Ubuntu. Chromium and WebKit passed in CI. |
+| Workers and remote access | [Paired Windows/Linux workers](../operations/ENDPOINTS.md), [Owner HTTPS access](../operations/REMOTE_ACCESS.md) and [native enrollment](../architecture/NATIVE_AUTH.md). | Worker install through revoke and uninstall passed. Existing Tailscale route returned health 200 and protected API 401 from the Host. Internet access from an independent device remains separate. |
+| Mobile | Android and iOS clients use the same server. | Android emulator exercised enrollment and reconnect. iOS simulator built, installed and launched. Physical devices and App Store distribution have separate acceptance. |
 
-Release packaging supports different asset sets. Windows Preview publishes the
-desktop setup executable and checksum. Server and worker archives are separate
-build outputs. See [installation](../operations/INSTALLATION.md) for requirements.
+The maintenance baseline passed [CI](https://github.com/phamhuubinh/infrastructure-agent/actions/runs/46784048748) and [Windows CI](https://github.com/phamhuubinh/infrastructure-agent/actions/runs/46784053011). The tested tree matched the merge tree in [PR #175](https://github.com/phamhuubinh/infrastructure-agent/pull/175).
+
+## Published assets
+
+| Release | Source | Assets and evidence |
+| --- | --- | --- |
+| [Preview 0.1.8](https://github.com/phamhuubinh/infrastructure-agent/releases/tag/orion-preview-v0.1.8) | `ec009e3` | Latest desktop Preview. Windows x64 NSIS checksum and timestamped Authenticode validated. Release notes record isolated install and rollback. |
+| [Preview 0.1.7](https://github.com/phamhuubinh/infrastructure-agent/releases/tag/orion-preview-v0.1.7) and [0.1.6](https://github.com/phamhuubinh/infrastructure-agent/releases/tag/orion-preview-v0.1.6) | `f41c403` | Distinct signed installers with verified SHA-256. Retained for provenance and recovery. Release notes record isolated install and rollback. |
+| [Stable 0.1.2](https://github.com/phamhuubinh/infrastructure-agent/releases/tag/v0.1.2) | `5f75dfe` | Windows and Linux server archives with verified SHA-256. Retained for legacy installs and version provenance. |
+
+Current source is version 0.1.5 and contains later source changes. Automatic desktop update requires a higher version in the selected channel. Follow [installation](../operations/INSTALLATION.md), [Windows recovery](../operations/WINDOWS_UPDATES.md) and [release gates](CI_EVIDENCE.md) when handling deployed builds.

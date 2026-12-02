@@ -12,4 +12,4 @@ Funnel mặc định tắt. Trong đợt triển khai, các thao tác trên Tail
 
 Các ca lỗi cần kiểm khi có môi trường thích hợp gồm mất kết nối Tailscale, quyền Funnel bị từ chối, HTTPS chưa sẵn sàng, UAC bị hủy, route khác chiếm cổng và Host chưa bật MFA. Orion phải báo lỗi, từ chối mutation xung đột và giữ dữ liệu ứng dụng.
 
-Chưa có bằng chứng từ thiết bị thật ngoài tailnet thì public reachability, native mobile và chức năng trên bản đã cài tiếp tục là `PENDING_MANUAL`. Các test fixture về cookie/Origin/bearer/rate-limit/Worker và native command planning được ghi riêng trong `EXECUTION_LOG.md`.
+Chưa có bằng chứng từ thiết bị thật ngoài tailnet thì public reachability, native mobile và chức năng trên bản đã cài tiếp tục là `PENDING_MANUAL`. Các test fixture về cookie/Origin/bearer/rate-limit/Worker và native command planning được phân biệt trong [trạng thái kiểm chứng](../development/IMPLEMENTATION_STATUS.md).

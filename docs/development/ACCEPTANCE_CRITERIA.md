@@ -3,7 +3,7 @@
 The target is acceptable when these product/runtime invariants are demonstrated.
 
 This is an acceptance checklist, not a pass report. Use the
-[current baseline](../architecture/BASELINE_2026-10-29.md) and
+[product boundary](../PRODUCT.md) and
 [source inventory](IMPLEMENTATION_STATUS.md) to distinguish target from evidence.
 
 ## Shared product boundary
@@ -12,13 +12,13 @@ This is an acceptance checklist, not a pass report. Use the
 - All three surfaces use the same ChatRuntime, ModelBackend, registry and ToolRunner.
 - No Project/device/task-specific AI agent or semantic pre-router is required.
 - Project is context, instructions, documents and history; worker is a model-free executor.
-- Existing MCP/scheduler/worker code is reconciled and reused rather than deleted as part of a planning reset.
+- MCP, scheduler and worker behavior must continue to satisfy their existing contracts.
 
 ## Chat
 
 - User can create/resume a conversation.
 - Plain conversational prompts can answer without unnecessary tools.
-- All registered/configured tools are available automatically through the registry-derived exposure contract.
+- Tools are discovered from the canonical registry through request-scoped capability selection.
 - There is no required tool picker.
 - Model tool calls execute and results return to the same model loop.
 - Multiple sequential tool calls work without a fixed successful-call quota.

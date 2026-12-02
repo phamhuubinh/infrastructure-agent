@@ -86,7 +86,7 @@ configuration never creates a per-chat tool picker.
 ## Configured Linux tools
 
 For the `system.command` SSH transport, configure
-[`ORION_SSH_COMMAND_CONFIG`](../refactor/SSH_COMMAND_LIFECYCLE.md).
+[`ORION_SSH_COMMAND_CONFIG`](SSH_COMMAND_LIFECYCLE.md).
 
 For the semantic Linux tools, set `ORION_INFRASTRUCTURE_CONFIG` to a local JSON
 configuration file with a `targets.linux` list. Each target has a safe

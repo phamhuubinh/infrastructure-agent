@@ -1,17 +1,12 @@
 # Skills
 
-> Full implementation requirements now live in [DESIGN.md](../refactor/DESIGN.md)
-> and [R10](../refactor/WORK_PLAN.md). The package/service/runtime/CLI contract is
-> implemented in [SKILL_LIFECYCLE.md](../refactor/SKILL_LIFECYCLE.md). Development
-> orion-refactor/Graphify skills are excluded from the product catalog.
+> See the [package, service, runtime and CLI contract](SKILL_LIFECYCLE.md).
 
 ## Status
 
 Product packages, owner/Project catalogs, immutable SQLite resources, transactional
 lifecycle and runtime list/load/read are implemented. Operator installation uses
-the offline `orion skill` CLI. Bundled packages ship as wheel resources. A dedicated
-skill management UI is still part of the shared client work, not an existing UI.
-See [source evidence](../refactor/evidence/R10_SESSION_2026-10-31.md) for test scope.
+the offline `orion skill` CLI. Bundled packages ship as wheel resources. Use the CLI for package management. See [implementation status](../development/IMPLEMENTATION_STATUS.md) for verification.
 
 ## Role
 

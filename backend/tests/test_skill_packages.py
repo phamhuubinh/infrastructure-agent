@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from orion.contracts import RuntimeScope
+from orion.skills import service
 from orion.skills.packages import SkillPackageError, parse_resources, read_package, resource_path
 
 
@@ -30,7 +31,7 @@ def test_wide_directory_enumeration_is_bounded_before_queuing_all_entries(tmp_pa
         read_package(tmp_path, "user")
 
 
-def test_bundled_product_packages_validate_and_development_skill_is_excluded():
+def test_bundled_product_packages_validate_and_development_skill_is_excluded(tmp_path):
     root = Path(__file__).parents[2] / "skills"
     packages = [read_package(path, "bundled") for path in sorted((root / "builtin").iterdir())]
     assert {p.descriptor.name for p in packages} == {
@@ -44,8 +45,19 @@ def test_bundled_product_packages_validate_and_development_skill_is_excluded():
             session_id="device", principal_id="local", workspace_id="local", endpoint_id="a" * 32
         )
     )
-    with pytest.raises(SkillPackageError):
-        read_package(root / "development/orion-refactor", "user")
+    development = tmp_path / "fixture-skill"
+    development.mkdir()
+    (development / "SKILL.md").write_bytes(text(audience="development"))
+    with pytest.raises(SkillPackageError, match="metadata"):
+        read_package(development, "user")
+
+
+def test_bundled_root_falls_back_to_source_checkout_without_historical_documents(
+    monkeypatch, tmp_path
+):
+    monkeypatch.setattr(service, "files", lambda _package: tmp_path)
+
+    assert service.bundled_root() == Path(__file__).resolve().parents[2] / "skills/builtin"
 
 
 @pytest.mark.parametrize(

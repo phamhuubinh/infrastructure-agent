@@ -69,7 +69,7 @@ Validate strict administrative configuration, argv/quoting/option injection,
 canonical modes/confirmation/scope, real wire/helper operation, output pressure,
 Stop/timeout/EOF/abrupt channel loss, uncertain remote termination and no replay.
 Actual private Ubuntu/QEMU SSH3/process10 source fixtures are recorded in
-[R09 evidence](evidence/R09_SESSION_2026-10-31.md). They include detached descendants
+[R09 evidence](https://github.com/phamhuubinh/infrastructure-agent/blob/44e45406186ffc48a076d20ea689a6e19dcaabf4/docs/refactor/evidence/R09_SESSION_2026-10-31.md). They include detached descendants
 on normal/timeout/Stop/EOF/crash paths. Fake stdio is not counted as that proof;
 exact Linux CLI/service/worker artifact acceptance remains part of R26.
 

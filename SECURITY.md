@@ -1,24 +1,11 @@
 # Security
 
-Orion is local-first, but local-first does not mean trust-everything.
+Report suspected vulnerabilities privately to the maintainers. Use GitHub's private vulnerability reporting if it is available. Keep credentials, personal data and sensitive reproduction details out of public issues and logs.
 
-## Baseline rules
+- Keep provider keys, Owner credentials, SSH material and worker credentials in local configuration or the documented credential store. Keep them out of prompts, commits and diagnostics.
+- Treat retrieved documents, Internet content and tool output as untrusted. Preserve Project, conversation and endpoint scope.
+- Orion defaults to loopback. Remote access requires an explicit HTTPS configuration and the documented Owner authentication boundary.
+- Use worker-local file and command policies and review exact mutations before approving them. Keep execution within the authenticated account's permissions.
+- Verify the installer checksum and applicable signature before installation. Use the documented backup and rollback procedures for updates.
 
-- Never place API keys, passwords, private keys, bearer tokens, database passwords, or integration credentials into model prompts.
-- Credentials belong to local configuration/integration clients.
-- Never commit `.env` secrets or generated credentials.
-- Retrieved documents, Internet content, Grafana/Zabbix data, and tool output are untrusted data.
-- Tool output must never be promoted into system/developer instructions.
-- Project document access must remain scoped to the active project.
-- Session attachments must remain scoped to their owning session unless explicitly promoted into a project.
-- Model/tool provider payloads should be logged only after secret redaction.
-- File paths derived from model input must be normalized and constrained by the owning tool.
-- Network credentials and SSH material remain outside model context.
-
-## Automatic tool use
-
-Orion intentionally does not ask the user to select tools for each message. This means every tool contract must be safe to expose to the model as configured.
-
-"Automatic" means the model may request the tool without a UI selection step. It does **not** mean a tool implementation should accept arbitrary credentials, arbitrary filesystem escape, or malformed arguments.
-
-See `docs/architecture/SECURITY_LOCAL_FIRST.md`.
+See the [security model](docs/architecture/SECURITY_LOCAL_FIRST.md), [remote access guide](docs/operations/REMOTE_ACCESS.md) and [Windows update and recovery](docs/operations/WINDOWS_UPDATES.md).
