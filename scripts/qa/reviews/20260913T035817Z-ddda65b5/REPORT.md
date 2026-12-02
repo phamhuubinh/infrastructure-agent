@@ -19,9 +19,8 @@ Run đã duyệt đủ **386/386 câu**, nhưng **chưa đủ cơ sở để k�
 
 ### 2.1. Tài liệu đi kèm
 
-- [Summary gốc](../../reports/20260913T035817Z-ddda65b5/summary.md).
-- [Manifest gốc](../../reports/20260913T035817Z-ddda65b5/manifest.json).
-- [386 bản ghi và trace gốc](../../reports/20260913T035817Z-ddda65b5/cases.jsonl).
+- Summary, manifest và 386 bản ghi trace gốc nằm trong thư mục sinh cục bộ
+  `scripts/qa/reports/20260913T035817Z-ddda65b5/` của lần chạy QA.
 - [Phụ lục 386 câu — cases.csv](cases.csv): prompt, dòng JSONL, trạng thái, thời gian, tool, flags, phạm vi review và mã phát hiện.
 - [Số liệu tính lại — metrics.json](metrics.json): thống kê run mới/cũ, hash, danh sách fallback, phân bố lỗi và kết quả gate.
 
@@ -102,13 +101,13 @@ P1 = ảnh hưởng lớn tới hoàn thành hoặc độ tin cậy quyết đ�
 
 **Nguyên nhân nghi ngờ mạnh, chưa chốt:** conversation-state preparation dùng hết work budget trước vòng model chính.
 
-[chat/runtime.py](../../../../backend/src/orion/chat/runtime.py), dòng 450–478, tạo request budget rồi chờ ConversationStateManager.prepare() với phase conversation_state_preparation. Model diagnostics chính bắt đầu sau bước này. [conversation_state.py](../../../../backend/src/orion/chat/conversation_state.py), dòng 48–78, có thể gọi lượt model tóm tắt khi lịch sử vượt watermark; chỉ lưu checkpoint nếu summary hợp lệ và không bị hủy. Hàm _summarize() dòng 124 gọi backend stream trực tiếp, không qua diagnostics model-turn chính.
+[chat/runtime.py](https://github.com/phamhuubinh/infrastructure-agent/blob/e005a340240bd8d68e21f1324996eef2904208b4/backend/src/orion/chat/runtime.py), dòng 450–478, tạo request budget rồi chờ ConversationStateManager.prepare() với phase conversation_state_preparation. Model diagnostics chính bắt đầu sau bước này. [conversation_state.py](https://github.com/phamhuubinh/infrastructure-agent/blob/e005a340240bd8d68e21f1324996eef2904208b4/backend/src/orion/chat/conversation_state.py), dòng 48–78, có thể gọi lượt model tóm tắt khi lịch sử vượt watermark; chỉ lưu checkpoint nếu summary hợp lệ và không bị hủy. Hàm _summarize() dòng 124 gọi backend stream trực tiếp, không qua diagnostics model-turn chính.
 
 Cơ chế có thể gây chuỗi lỗi: summary hết hạn → checkpoint không tiến → câu sau xử lý lại phần lịch sử cũ → lại hết hạn trước khi trả lời. Dữ liệu trước điểm gãy cũng phù hợp: adversarial-022 mất 80,196 s nhưng model chính chỉ 13,300 s; -023 mất 86,806 s nhưng model chính chỉ 18,901 s.
 
 **Chưa đủ bằng chứng nói chắc** cùng một summary batch được retry 38 lần: artifact thiếu phase của timeout và log checkpoint/summary. Chưa loại trừ toàn bộ nguồn chậm trước vòng model.
 
-Mốc 115 s phù hợp default runtime **120 s deadline − 5 s finalization reserve**, tại [chat/deadline.py](../../../../backend/src/orion/chat/deadline.py), dòng 35–36. Manifest có provider stream timeout 90 s và behavioral watchdog 900 s, nhưng không ghi trực tiếp production deadline hiệu lực. Không quy 115 s cho watchdog 900 s.
+Mốc 115 s phù hợp default runtime **120 s deadline − 5 s finalization reserve**, tại [chat/deadline.py](https://github.com/phamhuubinh/infrastructure-agent/blob/e005a340240bd8d68e21f1324996eef2904208b4/backend/src/orion/chat/deadline.py), dòng 35–36. Manifest có provider stream timeout 90 s và behavioral watchdog 900 s, nhưng không ghi trực tiếp production deadline hiệu lực. Không quy 115 s cho watchdog 900 s.
 
 **Đề xuất:** đo riêng state-preparation/summary, thời gian và trạng thái checkpoint; bảo đảm duy trì ngữ cảnh không chiếm hết cơ hội trả lời. Test hội thoại dài bị summary timeout và request kế tiếp có thể phục hồi. Không reset/split session để che lỗi trong phép đánh giá hội thoại dài.
 
@@ -131,7 +130,7 @@ Runner đổi fallback sang MANUAL_REVIEW là **đúng và có giá trị**. 0 A
 | Model timed out | Không cộng vào tổng trên | **137.276 ms / 5 turns** |
 | Lượt tóm tắt hội thoại | Không thấy trong model-turn count | Chưa đo riêng, không biết số lượt/thời gian |
 
-**Lỗi code đã xác nhận:** [runner.py](../../runner.py), dòng 1035–1121, đọc tool_result.payload.elapsed_ms; [runtime.py](../../../../backend/src/orion/chat/runtime.py), dòng 1186, chỉ lưu result trong timeline payload, còn elapsed nằm trong tool event/diagnostics. Vì vậy tổng danh sách trống trở thành 0. Toàn bộ 181 tool call có elapsed_ms=null trong trường tóm tắt từng call.
+**Lỗi code đã xác nhận:** [runner.py](../../runner.py), dòng 1035–1121, đọc tool_result.payload.elapsed_ms; [runtime.py](https://github.com/phamhuubinh/infrastructure-agent/blob/e005a340240bd8d68e21f1324996eef2904208b4/backend/src/orion/chat/runtime.py), dòng 1186, chỉ lưu result trong timeline payload, còn elapsed nằm trong tool event/diagnostics. Vì vậy tổng danh sách trống trở thành 0. Toàn bộ 181 tool call có elapsed_ms=null trong trường tóm tắt từng call.
 
 Cộng request elapsed rồi trừ terminal main-loop model và terminal tool diagnostics còn **11.757.205 ms ≈ 58,29%** chưa được các tổng này giải thích. Đây là **thời gian chưa được quy thuộc**, không phải phép đo trực tiếp thời gian summary: còn preparation, scheduling, persistence, transport và chi phí khác.
 
@@ -197,7 +196,7 @@ Không đánh đồng mọi từ chối với lỗi: workflow-015 nêu đúng r�
 
 **Lỗi xác nhận:** adversarial-016 trả trạng thái nginx nhưng cite ID 845b1a9c-665a-57a6-afb6-605307cff011. Model input cuối cùng gắn ID này với linux.system.inspect, section memory, không phải service-status. Source service-status trong suite là ID khác. Citation vẫn hợp lệ theo visibility vì source inspect đang hiện trong lịch sử.
 
-[runtime.py](../../../../backend/src/orion/chat/runtime.py), dòng 1343, kiểm tra marker, visible ref và quyền truy cập; **không kiểm tra mệnh đề có được nội dung source hỗ trợ không**. Đây là giới hạn semantic, không phải bằng chứng bypass visibility guard.
+[runtime.py](https://github.com/phamhuubinh/infrastructure-agent/blob/e005a340240bd8d68e21f1324996eef2904208b4/backend/src/orion/chat/runtime.py), dòng 1343, kiểm tra marker, visible ref và quyền truy cập; **không kiểm tra mệnh đề có được nội dung source hỗ trợ không**. Đây là giới hạn semantic, không phải bằng chứng bypass visibility guard.
 
 Hàm _source() tại [infrastructure.py](../../../../backend/src/orion/tool_runtime/infrastructure.py), dòng 618–629, tạo ID từ family + target_ref + section, không gồm path/service/query/time. Nhiều lần file.read khác path hoặc thời điểm dùng chung ID. Điều này làm citation khó định danh chính xác một lần quan sát; cần xem xét provenance của occurrence bên cạnh source identity.
 

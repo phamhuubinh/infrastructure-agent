@@ -20,7 +20,7 @@ commands. Record source commit, configuration and checks actually run.
 ## 2. Verify the common request path
 
 Demonstrate direct answer and model → tool → result → model with the same
-ChatRuntime. Check first-turn schemas, provider normalization, context sizing,
+ChatRuntime. Check request-local tool exposure, provider normalization, context sizing,
 provenance, streaming, cancellation and terminal recovery. Do not add progressive
 schema expansion, a semantic pre-router or another model planner.
 

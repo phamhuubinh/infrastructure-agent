@@ -4,12 +4,12 @@ Chat, Project and Device Chat use the same model-driven loop and canonical `Tool
 There is no manual picker or semantic pre-router.
 
 ```text
-direct request: user -> deterministic context + all registered schemas -> model -> answer
-tool request:   user -> deterministic context + all registered schemas -> model -> tools -> model -> answer
+direct request: user -> deterministic context -> model -> answer
+tool request:   user -> context + capability catalog -> tools.enable -> model -> tools -> model -> answer
 ```
 
-A direct request normally makes one model call. A request whose first turn calls tools normally
-makes two: one decision call and one synthesis call after current-request `ToolResult` data.
+A direct request normally makes one model call. A tool request can require separate model
+turns for capability selection, tool selection, and synthesis from current-request `ToolResult` data.
 Independent read-only calls emitted together are validated then run concurrently and do not add
 model turns. Later turns are only for a genuine dependency, recoverable invalid call, or citation
 correction. Mutations stay ordered and application-authorized.
@@ -23,7 +23,7 @@ Results correlate by `call_id`; completion order need not equal dispatch order. 
 starts only after the batch has returned all results. Per-tool elapsed time measures that
 execution, not the wait for the slowest member of its batch.
 
-All registered model-callable schemas are supplied on every normal turn. Schema visibility never
+Enabled schemas are scoped to the current request. Schema visibility never
 authorizes execution: `ToolRunner` validates arguments, binds `RuntimeScope`, and enforces the
 conversation mutation mode and any additional server/worker policy ceilings.
 read_only is the default conversation mode; an absent server allowlist does not

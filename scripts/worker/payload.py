@@ -114,6 +114,7 @@ def build(
         "".join(line + "\n" for line in retained)
         + "".join(f"{digest(file)}  {file.name}\n" for file in artifacts),
         encoding="utf-8",
+        newline="\n",
     )
     return artifacts
 

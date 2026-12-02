@@ -1,11 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
-  HeadContent,
-} from "@tanstack/react-router";
+import { Outlet, Link, createRootRoute, useRouter, HeadContent } from "@tanstack/react-router";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { AppSidebar } from "@/components/AppSidebar";
@@ -74,7 +67,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -144,7 +137,6 @@ function RootComponent() {
     },
     [shellRef],
   );
-  const { queryClient } = Route.useRouteContext();
   useTheme();
   const [auth, setAuth] = useState<AuthSession | null>(null);
   const [authError, setAuthError] = useState("");
@@ -154,7 +146,6 @@ function RootComponent() {
   const [serverGeneration, setServerGeneration] = useState(0);
   useEffect(() => {
     const changed = () => {
-      queryClient.clear();
       setAuth(null);
       setPassword("");
       setAuthCode("");
@@ -163,7 +154,7 @@ function RootComponent() {
     };
     window.addEventListener(SERVER_CHANGED_EVENT, changed);
     return () => window.removeEventListener(SERVER_CHANGED_EVENT, changed);
-  }, [queryClient]);
+  }, []);
   useEffect(() => {
     let active = true;
     void getAuthSession()
@@ -177,23 +168,21 @@ function RootComponent() {
       setAuth((current) =>
         current?.remote_access ? { ...current, authenticated: false } : current,
       );
-      queryClient.clear();
     };
     window.addEventListener(AUTH_EXPIRED_EVENT, expired);
     return () => {
       active = false;
       window.removeEventListener(AUTH_EXPIRED_EVENT, expired);
     };
-  }, [queryClient, serverGeneration]);
+  }, [serverGeneration]);
   useEffect(() => {
     if (!auth?.remote_access || !auth.authenticated || !auth.expires_at) return;
     const remaining = Math.max(0, auth.expires_at * 1000 - Date.now());
     const timer = window.setTimeout(() => {
       setAuth({ remote_access: true, authenticated: false, expires_at: null });
-      queryClient.clear();
     }, remaining);
     return () => window.clearTimeout(timer);
-  }, [auth, queryClient]);
+  }, [auth]);
 
   async function submitLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -218,7 +207,6 @@ function RootComponent() {
         window.location.reload();
         return;
       }
-      queryClient.clear();
       setAuth({ remote_access: true, authenticated: false, expires_at: null });
     } catch {
       setAuthError("Could not sign out. Try again.");
@@ -291,7 +279,7 @@ function RootComponent() {
     );
   }
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       <HeadContent />
       <ChatProvider key={serverGeneration}>
         <div
@@ -343,6 +331,6 @@ function RootComponent() {
           )}
         </div>
       </ChatProvider>
-    </QueryClientProvider>
+    </>
   );
 }

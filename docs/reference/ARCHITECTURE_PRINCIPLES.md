@@ -4,7 +4,7 @@
 2. **One runtime.** Chat is the base; Project adds knowledge, Device Chat adds a bound endpoint, neither adds an AI agent.
 3. **Model decides semantics.** The LLM chooses when/which tools to use.
 4. **Orion executes deterministically.** Registration, schema validation, dispatch, persistence, and scoping belong to application code.
-5. **All registered tools are available automatically.**
+5. **Tool-capable models load request-scoped tool schemas with `tools.enable`.**
 6. **No semantic pre-router.**
 7. **RAG is a tool/source, not mandatory middleware before the model.**
 8. **Project knowledge is isolated by project.**

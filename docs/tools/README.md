@@ -1,16 +1,16 @@
 # Tools
 
-## Target catalog
+## Current catalog
 
-All registered model-callable schemas are available on the first model turn in
-Chat, Project and Device Chat; execution still requires valid scope/permissions.
+Tool-capable models in Chat, Project and Device Chat use `tools.enable` to load
+scoped schemas for the current request. Execution requires valid scope and permissions.
 
 | Family | Role |
 | --- | --- |
 | Knowledge/RAG | Scoped documents and exact reads |
 | Calculator | Deterministic arithmetic |
 | Internet | Search/fetch evidence |
-| Windows/Linux commands | PowerShell/cmd/sh/bash on one exact machine (design target) |
+| Windows/Linux commands | PowerShell/cmd/sh/bash on one exact machine |
 | Scheduler | Read-only scheduled runtime requests and task management |
 | Optional MCP | Configured external tools in the same registry |
 | Endpoint conveniences | Existing files/process/browser/desktop capabilities |
@@ -23,10 +23,9 @@ replacement product-specific monitoring integrations.
 
 ## Source status
 
-The generic command family is not implemented. Existing fixed Linux operations
-and endpoint aliases are current legacy implementation paths, not proof that
-PowerShell/cmd/bash are accepted. Dedicated monitoring code also remains until
-a source migration changes registration/configuration/tests.
+Generic commands are implemented for supported targets. Configured Linux SSH
+probes and endpoint convenience operations also remain registered where enabled.
+Dedicated Grafana/Zabbix adapters have been removed.
 See [implementation inventory](../development/IMPLEMENTATION_STATUS.md).
 
 ## Model-driven workflow

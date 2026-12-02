@@ -34,7 +34,7 @@ validate ToolDefinition contracts
        ↓
 freeze the canonical registry
        ↓
-all registered model-callable schemas on the first Chat/Project/Device Chat model turn
+show the capability catalog and tools.enable to tool-capable model profiles
 ```
 
 ## Runtime
@@ -92,21 +92,21 @@ Knowledge tool searches only sources valid for S1 / Project A.
 
 The model chooses the query. Orion binds the application's actual scope.
 
-## Target families and legacy source
+## Registered families
 
-The target registry contains common task tools plus Windows/Linux commands:
+The registry includes common task tools and Windows/Linux commands:
 
 - Knowledge/RAG;
 - calculator;
 - Internet;
-- Windows/Linux system.command.run/status/cancel (target, not yet implemented);
+- Windows/Linux system.command.run/status/cancel;
 - scheduler management;
 - configured MCP proxies;
 - endpoint operations when enabled.
 
 These join the same model-facing registry rather than semantic pipelines.
-Current source still registers legacy fixed Linux and dedicated monitoring tools;
-that is a migration gap, not the target catalog. See [Commands](SYSTEM_COMMANDS.md).
+Configured Linux SSH probes share the registry with [Commands](SYSTEM_COMMANDS.md).
+Dedicated Grafana/Zabbix adapters have been removed.
 
 ## Configuration
 
@@ -151,11 +151,9 @@ The current target does not introduce:
 
 ## Skills
 
-A skill supplies reusable trusted task instructions over existing tools, not
-another registry, AI runtime or permission path. See the [target skill
-contract](SKILLS.md). A general skill loader/catalog has not been established by
-the current source inventory; do not describe skill execution as a verified
-feature. Tool validation/scope/authorization remain complete with or without a skill.
+The [skill loader and catalog](SKILLS.md) supply reusable trusted guidance
+over existing tools. Orion validates tool calls against the same scope and
+authorization rules when a skill is active.
 
 ## MCP client/host composition
 

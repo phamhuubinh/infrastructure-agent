@@ -59,43 +59,40 @@ Live tests should prove the configured model can naturally use model-facing tool
 
 ## Current commands
 
-```bash
-make test
-make lint
+Use the Python and Node versions in `.python-version` and `.node-version`.
+Run these commands from the repository root on Windows or Linux.
+
+```text
+python scripts/refactor/dev.py bootstrap
+python scripts/refactor/dev.py check
 ```
 
-Backend:
-
-```bash
-make test-backend
-```
-
-Frontend:
-
-```bash
-make test-frontend
-```
+Add `--backend-only` to omit the UI steps. Windows uses a focused native backend
+regression suite. Linux runs the complete backend suite and, with the UI
+enabled, the isolated operations lifecycle check. The Make targets assume a
+POSIX shell and `.venv/bin`.
 
 For manual testing from an editable checkout, start or restart `orion web` after changing
 frontend source. Startup builds and replaces the packaged `.orion-ui` automatically; do not
 copy `ui/dist/client` by hand. Installed runtime uses the bundle prepared by `install.sh`.
 
-## Required CI checks
+## Hosted CI
 
-The main-branch delivery policy requires the existing `backend`, `ui`, and
-`acceptance-extra` GitHub Actions checks. See
-[Branch protection](../operations/BRANCH_PROTECTION.md) for the settings payload,
-PR requirements, admin behavior, and API verification. These offline checks do not
-establish live model stability or answer quality.
+CI and Windows CI are manually dispatched. Check runs against the exact
+candidate SHA. See [branch protection](../operations/BRANCH_PROTECTION.md)
+for the active rules and historical settings payload. Offline CI exercises
+source and fixture behavior. The `acceptance-extra` job runs the packaged UI in
+Chromium and WebKit after the source installer builds it. The Playwright test
+image supplies both browsers and their Linux dependencies. Keep its version
+aligned with the Python Playwright entry in `scripts/refactor/locks/dev.txt`.
+Live model quality requires separate validation.
 
 ## Native Windows installer gate
 
-The **Windows CI / windows-smoke** job runs on `windows-latest` for PRs and
-pushes to `main` affecting backend, UI, installers, smoke helpers, or the relevant
-workflows. It can also be dispatched manually. It does not rerun Linux unit suites
-or change the existing branch-protection requirements. It additionally runs the
-focused scheduler and Remote Access route-policy tests on native Windows, including
-IANA/DST behavior backed by the packaged `tzdata` dependency.
+The manually dispatched **Windows CI / windows-smoke** job runs on
+`windows-latest`. Its focused regression suite covers the scheduler and Remote
+Access route policy, including IANA/DST behavior backed by the packaged
+`tzdata` dependency.
 
 The job parses the source/release installers with Windows PowerShell, then exercises
 the source installer with real Python 3.12 discovery, venv creation/reuse, `npm.cmd`

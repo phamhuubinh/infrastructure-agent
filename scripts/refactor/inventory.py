@@ -263,12 +263,13 @@ def main() -> int:
         return int(bool(missing or stale or undocumented_removals or errors
                         or (args.require_reviewed and incomplete)))
     out.mkdir(parents=True, exist_ok=True)
+    pending = sum(review_issue(row, final=True) is not None for row in [*rows, *retired])
     report = {
         "schema_version": 1, "source_commit": git(root, "rev-parse", "HEAD"),
         "scope": "Every project file, tracked/untracked/ignored, except Git metadata, local Graphify/cache/build outputs and the three derived audit files. Prior reviewed removed-file records remain.",
         "excluded_derived_outputs": sorted(DERIVED),
         "git_metadata": "Excluded; never modified by this inventory.",
-        "semantic_review": "Not complete: hashing/decoding/AST parsing is not behavioral or per-file semantic approval.",
+        "semantic_review_remaining": pending,
         "read_errors": errors, "files": rows, "removed_file_records": retired,
     }
     (out / "INVENTORY.json").write_text(
@@ -288,8 +289,8 @@ def main() -> int:
         "All ordinary file bytes were hashed; UTF-8 text was decoded and Python text parsed as AST.",
         "Private data is metadata-only; symlinks are listed but not followed.",
         "Git internals and the three derived audit ledgers are excluded explicitly.", "",
-        "**This is an inventory, not completion of semantic code review.**",
-        "Every file still needs a final disposition, reason, callers/replacement and verification in FILE_REVIEW.csv.",
+        f"Final semantic review records remaining: **{pending}**.",
+        "See [FILE_REVIEW.csv](FILE_REVIEW.csv) for dispositions, reasons, callers and verification limits.",
         "Candidate labels do not authorize the script to delete anything; this script has no deletion behavior.", "",
         f"Preserved removed/moved file records: {len(retired)}; undocumented removals: {len(undocumented_removals)}.", "",
         "## Groups", "", "| Group | Files |", "| --- | --- |",

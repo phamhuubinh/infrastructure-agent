@@ -1,17 +1,17 @@
 # Repository inventory
 
-Source commit: 8cb4bc3311adea03928c6561626180be9e9c921e
+Source commit: 49ec040c3f59af4591bfa06ba083359f4c647b00
 
-Project files enumerated: **682**. Read errors: **0**.
+Project files enumerated: **681**. Read errors: **0**.
 All ordinary file bytes were hashed; UTF-8 text was decoded and Python text parsed as AST.
 Private data is metadata-only; symlinks are listed but not followed.
 Git internals and the three derived audit ledgers are excluded explicitly.
 
-**This is an inventory, not completion of semantic code review.**
-Every file still needs a final disposition, reason, callers/replacement and verification in FILE_REVIEW.csv.
+Final semantic review records remaining: **0**.
+See [FILE_REVIEW.csv](FILE_REVIEW.csv) for dispositions, reasons, callers and verification limits.
 Candidate labels do not authorize the script to delete anything; this script has no deletion behavior.
 
-Preserved removed/moved file records: 23; undocumented removals: 0.
+Preserved removed/moved file records: 24; undocumented removals: 0.
 
 ## Groups
 
@@ -21,7 +21,7 @@ Preserved removed/moved file records: 23; undocumented removals: 0.
 | backend-tests | 125 |
 | backend-tooling | 11 |
 | ci-release | 4 |
-| client | 115 |
+| client | 114 |
 | documentation | 184 |
 | providers | 18 |
 | root-configuration | 21 |
@@ -33,7 +33,7 @@ Preserved removed/moved file records: 23; undocumented removals: 0.
 ## Inspection kinds
 
 - binary_hashed: 7
-- text: 675
+- text: 674
 
 Refresh after edits with --write; --check detects uncovered/stale files.
 Refreshing preserves reviewed decisions only while the file hash is unchanged.

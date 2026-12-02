@@ -7,8 +7,8 @@ AI agent. Mutation mode remains an independent per-conversation permission.
 
 Each request builds deterministic bounded context with one leading system instruction, the full
 current user message, recent complete conversation turns, current attachment/project identity,
-and all registered model-callable schemas. It does not run an LLM summary/checkpoint preparation
-step. Legacy checkpoint data is retained only for persistence compatibility.
+and a capability catalog for tool-capable model profiles. The model enables schemas for the
+current request with `tools.enable`. Legacy checkpoint data is retained for persistence compatibility.
 
 ```text
 direct: user -> model -> terminal answer
@@ -23,8 +23,8 @@ whether tools are useful; Orion does not keyword-route requests.
 
 Current-request `ToolResults` are factual evidence. Assistant history supplies conversational
 continuity but cannot substitute for refreshed infrastructure evidence. A request normally has
-one model call without tools and two with a first-turn tool call; extra calls need dependency,
-recovery, or citation-correction justification.
+one model call without tools. Tool requests can span capability loading, execution,
+synthesis, and any dependency, recovery or citation-correction turns.
 
 Terminal citation validation checks the original current user request for direct English or
 Vietnamese citation/attribution output instructions. This conservative check recognizes explicit

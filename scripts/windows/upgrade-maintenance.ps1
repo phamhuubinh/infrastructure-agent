@@ -1,3 +1,5 @@
+# Historical checkpoint for the pinned 0.1.5 mobile-runtime Preview.
+# Use docs/refactor/PREVIEW_SIGNING.md for current Preview maintenance.
 param(
     [switch]$MaintenanceWindow,
     [string]$Python = 'F:/Orion-toolchains/refactor-python/Scripts/python.exe'

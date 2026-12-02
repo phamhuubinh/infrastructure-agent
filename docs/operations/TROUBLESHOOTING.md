@@ -11,14 +11,14 @@ orion web
 
 ## Model unavailable
 
-Check the active OpenAI-compatible model configuration's base URL, model ID,
-authentication, and reachability from the local process. A model failure becomes an
-explicit request failure.
+Check the active model profile's provider, protocol, endpoint, model ID,
+credentials and reachability from the Orion process. A model failure becomes an
+explicit request failure. See [provider profiles](../refactor/PROVIDERS.md).
 
 ## Model never calls a registered tool
 
-Check that the configured model supports OpenAI-compatible tool calls and continuation
-after tool-result messages. Check whether the model called `tools.enable` for the
+Check that the selected model profile supports tool calls and continuation after
+tool results. Check whether the model called `tools.enable` for the
 expected capability and inspect the returned schema or ToolResult error.
 The canonical registry remains the source of validation and execution authority.
 Do not add keyword routing or a user tool picker as a workaround.
@@ -34,15 +34,3 @@ Check worker online state, local policy, managed Chromium provisioning and an
 interactive Windows/X11 desktop. Wayland fails closed. A revoked credential cannot
 reconnect; explicitly re-pair. After `outcome_unknown`, inspect state before issuing
 a new mutation. See [ENDPOINTS.md](ENDPOINTS.md).
-
-Remote Endpoint v1's primary mode is a zero-install **Remote Control** portable
-worker with temporary in-memory credentials, foreground Disconnect/Exit and
-explicit remembered mode. Its endpoint workspace contains Device Chat, Desktop,
-Files, Processes, Browser and Connection. Device Chat uses the same canonical
-ChatRuntime with persisted server-owned endpoint binding, separate history/mutation
-mode and no Project/attachments. Cross-device endpoint calls are rejected.
-Portable platform artifacts carry version/source SHA/checksums; source builds
-without compatible release metadata show unavailable. Confirmed End & forget
-removes endpoint-owned metadata/history under existing active-request safeguards.
-See the endpoint operations/architecture reference for platform prerequisites,
-cleanup/expiry, download integrity and native artifact smoke coverage.
