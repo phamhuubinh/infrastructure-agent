@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_commit": "d49e9c0d420538a7b365824851166fe840077e27",
+  "source_commit": "49ec040c3f59af4591bfa06ba083359f4c647b00",
   "scope": "Every project file, tracked/untracked/ignored, except Git metadata, local Graphify/cache/build outputs and the three derived audit files. Prior reviewed removed-file records remain.",
   "excluded_derived_outputs": [
     "docs/refactor/audit/FILE_REVIEW.csv",
@@ -62,17 +62,17 @@
     {
       "path": ".github/workflows/ci.yml",
       "kind": "text",
-      "bytes": 13115,
-      "sha256": "a3aba8a92d4f1ef2fb6b9133651c77b04aff490b07ad22e8f3b85a6e253cba77",
+      "bytes": 13169,
+      "sha256": "c2d1a56fa105a5574e7d237d4b49520331bdea7b144a83f21f74cdb1037246b2",
       "group": "ci-release",
       "git_state": "tracked",
       "candidate": "rewrite_or_reuse_after_contract_review",
       "review_status": "reviewed",
       "final_action": "keep",
-      "reason": "Uses the official version-matched Playwright image to run Chromium and WebKit with the already-built UI and hash-locked Python dependencies.",
+      "reason": "Runs packaged browser checks using the official version-matched image and the acceptance runner's existing hash-locked Python dependency tree.",
       "replacement_or_callers": "GitHub CI acceptance-extra job after operations checks.",
-      "verification": "Parsed YAML and checked repository lock versus image and manifest digest; the candidate GitHub job runs the browser suite.",
-      "lines": 276,
+      "verification": "Parsed YAML; checked the browser release and image digest, CPython version and read-only binds. Candidate browser verification runs on GitHub.",
+      "lines": 275,
       "python_syntax": null
     },
     {

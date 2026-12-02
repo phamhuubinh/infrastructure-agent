@@ -71,17 +71,16 @@ jobs:
         run: |
           # Match the Python Playwright version in scripts/refactor/locks/dev.txt.
           # The image provides the browsers and their Ubuntu system packages.
+          # Reuse the locked Python packages installed on this Ubuntu runner.
+          python_packages="$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
           docker run --rm --init --ipc=host --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/workspace,readonly" \
+            --mount "type=bind,source=$python_packages,target=/orion-test-deps,readonly" \
             --workdir /workspace --env HOME=/tmp --env PYTHONDONTWRITEBYTECODE=1 \
-            --env PYTHONPATH=/tmp/orion-test-deps:/workspace/backend/src \
+            --env PYTHONPATH=/workspace/backend/src:/orion-test-deps \
             --env ORION_MOBILE_BROWSER_TESTS=1 \
             mcr.microsoft.com/playwright/python:v1.64.1-noble@sha256:330d401ae23c905896a0c26c66c36fc971b621519e7b11b435a8328d7bf6e031 \
-            bash -euc '
-              python -m pip install --no-cache-dir --ignore-installed --target /tmp/orion-test-deps \
-                --require-hashes -r scripts/refactor/locks/dev.txt
-              python -m pytest -p no:cacheprovider backend/tests/test_mobile_shared_ui.py
-            '
+            python -m pytest -p no:cacheprovider backend/tests/test_mobile_shared_ui.py
 
   worker:
     runs-on: ubuntu-24.04
