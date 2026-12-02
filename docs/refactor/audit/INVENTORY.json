@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_commit": "799ba3d95d4e746dbb1f73578ea3907123a88ab3",
+  "source_commit": "d49e9c0d420538a7b365824851166fe840077e27",
   "scope": "Every project file, tracked/untracked/ignored, except Git metadata, local Graphify/cache/build outputs and the three derived audit files. Prior reviewed removed-file records remain.",
   "excluded_derived_outputs": [
     "docs/refactor/audit/FILE_REVIEW.csv",
@@ -62,17 +62,17 @@
     {
       "path": ".github/workflows/ci.yml",
       "kind": "text",
-      "bytes": 12289,
-      "sha256": "a7f9e7a01e7440f192efcf63c656c32d3201f28c2f56b6f39b2e183ccc9202cc",
+      "bytes": 13115,
+      "sha256": "a3aba8a92d4f1ef2fb6b9133651c77b04aff490b07ad22e8f3b85a6e253cba77",
       "group": "ci-release",
       "git_state": "tracked",
       "candidate": "rewrite_or_reuse_after_contract_review",
       "review_status": "reviewed",
       "final_action": "keep",
-      "reason": "Run the existing packaged mobile-browser fixtures in hosted acceptance.",
-      "replacement_or_callers": "The operations check produces ui/dist/client and the browser fixture uses that directory.",
-      "verification": "Reviewed acceptance-extra workflow ordering, the source installer and Playwright fixture entry points.",
-      "lines": 264,
+      "reason": "Uses the official version-matched Playwright image to run Chromium and WebKit with the already-built UI and hash-locked Python dependencies.",
+      "replacement_or_callers": "GitHub CI acceptance-extra job after operations checks.",
+      "verification": "Parsed YAML and checked repository lock versus image and manifest digest; the candidate GitHub job runs the browser suite.",
+      "lines": 276,
       "python_syntax": null
     },
     {
@@ -5710,17 +5710,17 @@
     {
       "path": "docs/development/TESTING.md",
       "kind": "text",
-      "bytes": 8316,
-      "sha256": "1d21a7fafe6b425619d9155be0414442c9c08753d77b7042911c43c8d804ce6d",
+      "bytes": 8490,
+      "sha256": "855246a5cc43637eac3b5f4b8e1b337fbc17895e83c8f19425928f3e994471a9",
       "group": "documentation",
       "git_state": "tracked",
       "candidate": "review_against_clean_slate_design",
       "review_status": "reviewed",
       "final_action": "keep",
-      "reason": "Document cross-platform development checks and hosted packaged browser coverage.",
-      "replacement_or_callers": "scripts/refactor/dev.py, CI acceptance-extra and Windows CI.",
-      "verification": "Compared command names, workflow trigger and platform fixture paths.",
-      "lines": 179,
+      "reason": "Current local and hosted acceptance commands, including the browser image and lock version pairing.",
+      "replacement_or_callers": "Contributor testing instructions and acceptance pipeline.",
+      "verification": "Checked commands against CI, installer, platform and benchmark paths.",
+      "lines": 181,
       "python_syntax": null
     },
     {

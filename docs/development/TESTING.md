@@ -82,8 +82,10 @@ CI and Windows CI are manually dispatched. Check runs against the exact
 candidate SHA. See [branch protection](../operations/BRANCH_PROTECTION.md)
 for the active rules and historical settings payload. Offline CI exercises
 source and fixture behavior. The `acceptance-extra` job runs the packaged UI in
-Chromium and WebKit after the source installer builds it. Live model quality
-requires separate validation.
+Chromium and WebKit after the source installer builds it. The Playwright test
+image supplies both browsers and their Linux dependencies. Keep its version
+aligned with the Python Playwright entry in `scripts/refactor/locks/dev.txt`.
+Live model quality requires separate validation.
 
 ## Native Windows installer gate
 
